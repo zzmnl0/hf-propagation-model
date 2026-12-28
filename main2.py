@@ -214,25 +214,30 @@ def _save_p2p_summary(kind, result):
     print("  Saved: output2/{}".format(os.path.basename(path)))
 
 
-def _make_link_info(traceability=None):
-    trace = traceability or {}
-    return {
-        "TX_LAT": cfg.TX_LAT,
-        "TX_LON": cfg.TX_LON,
-        "freq_MHz": cfg.FREQ_MHZ,
+def _make_link_info(request, result):
+    trace = result.traceability
+    info = {
+        "TX_LAT": request.tx_geocentric[0],
+        "TX_LON": request.tx_geocentric[1],
+        "freq_MHz": request.freq_MHz,
         "Pt_W": cfg.PT_W,
         "RX_km": cfg.RX_RANGE,
         "IRI_DT": cfg.IRI_DT,
         "IRI_LAT": cfg.IRI_LAT,
         "IRI_LON": cfg.IRI_LON,
-        "earth_model": cfg.EARTH_MODEL["name"],
-        "earth_radius_km": cfg.EARTH_MODEL["radius_km"],
-        "coordinate_model": "geocentric lat/lon/height -> ECEF state",
+        "earth_model": trace["earth_model"],
+        "earth_radius_km": trace["earth_radius_km"],
+        "coordinate_model": trace["coordinate_model"],
         "oneway_or_twoway": trace.get("oneway_or_twoway", "one_way"),
         "reflection_coupling": "on",
         "ray_pe_coupling": trace.get("ray_pe_coupling", "off"),
         "scatter_coupling": trace.get("scatter_power_coupling", "diagnostic_only"),
     }
+    if "epoch_utc" in result.provider_metadata:
+        info.update(IRI_DT=result.provider_metadata["epoch_utc"],
+                    background_name=result.provider_metadata["name"])
+        del info["IRI_LAT"], info["IRI_LON"]
+    return info
 
 
 def _make_pert_info(kind):
@@ -272,10 +277,6 @@ def _make_pd_info(result, delay_key="tau_ms"):
     return "\n".join(lines)
 
 
-def _plot_x_limits():
-    return (float(cfg.BG_X[0]), float(cfg.BG_X[-1]))
-
-
 def _plot_ne_slice(provider, kind):
     """Sample the same propagation provider on a visualization-aware grid."""
     z_plot = np.asarray(cfg.BG_Z, dtype=float)
@@ -285,8 +286,8 @@ def _plot_ne_slice(provider, kind):
         z_es = np.linspace(h_es - 5.0 * sigma_km,
                            h_es + 5.0 * sigma_km, 41)
         z_plot = np.unique(np.concatenate((z_plot, z_es, [h_es])))
-    return provider.sample_link_plane(
-        cfg.TX_GEOCENTRIC, cfg.LINK_BEARING_DEG, cfg.BG_X, z_plot), z_plot
+    tx, _ = cfg.ah3d_station_positions(cfg.UPDATE2["AH3D_COORDINATE_MODEL"])
+    return provider.sample_link_plane(tx, cfg.LINK_BEARING_DEG, cfg.BG_X, z_plot), z_plot
 
 
 def _normalize_scenario_label(kind):
@@ -315,11 +316,15 @@ def _request_for(kind):
             RUN_PRODUCTS["p2p_final_profile"])
     if RUN_PRODUCTS.get("p2p_max_nfev") is not None:
         p2p_config["max_iter"] = int(RUN_PRODUCTS["p2p_max_nfev"])
+    coordinate_model = cfg.UPDATE2["AH3D_COORDINATE_MODEL"]
+    tx, rx = cfg.ah3d_station_positions(coordinate_model)
     return UnifiedPropagationRequest(
         scenario="unified_{}".format(kind),
         provider=_scenario_provider(kind),
-        tx_geocentric=cfg.TX_GEOCENTRIC,
-        rx_geocentric=cfg.RX_GEOCENTRIC,
+        tx_geocentric=tx,
+        rx_geocentric=rx,
+        coordinate_model=coordinate_model,
+        freq_MHz=cfg.FREQ_MHZ,
         bearing_deg=cfg.LINK_BEARING_DEG,
         earth_radius_km=cfg.EARTH_MODEL["radius_km"],
         p2p_config=p2p_config,
@@ -342,7 +347,12 @@ def run_unified_scenario(kind):
     print("=" * 55)
     request = _request_for(kind)
     result = run_unified_pipeline(request)
-    Ne_plot, z_plot = _plot_ne_slice(request.provider, kind)
+    x_plot = np.asarray(request.x_km)
+    Ne_plot, z_plot = (result.Ne_2d, np.asarray(request.z_km))
+    if kind == "es":
+        Ne_plot, z_plot = _plot_ne_slice(request.provider, kind)
+    xlim = (float(x_plot[0]), float(x_plot[-1]))
+    link_info = _make_link_info(request, result)
     print("  P2P modes: {}".format(len(result.modes)))
     if RUN_PRODUCTS.get("p2p", True):
         print_mode_table(result.modes)
@@ -362,22 +372,20 @@ def run_unified_scenario(kind):
     if RUN_PRODUCTS.get("ray_fan", True) and result.rays3d:
         fan_modes = "/".join(result.traceability.get("ray_fan_wave_modes", ["O"]))
         fig, _ = plot_tx_ray_fan(
-            result.rays3d, Ne_plot, cfg.BG_X, z_plot,
+            result.rays3d, Ne_plot, x_plot, z_plot,
             title="TX Ray Fan ({}) - unified {} Ne background".format(
                 fan_modes, kind),
-            link_info=_make_link_info(result.traceability), pert_info=pert_info,
-            xlim=_plot_x_limits())
+            link_info=link_info, pert_info=pert_info, xlim=xlim)
         fan_stem = ("tx_fan_ox_unified_{}" if _ray_fan_is_ox(result)
                     else "tx_fan_unified_{}")
         _save(fig, fan_stem.format(kind) + ".png")
 
     if RUN_PRODUCTS.get("p2p", True):
         fig, _ = plot_p2p_modes(
-            result.modes, Ne_plot, cfg.BG_X, z_plot,
+            result.modes, Ne_plot, x_plot, z_plot,
             title=("Seeded receiver-hitting P2P roots (O/X) - "
                    "unified {} Ne background").format(kind),
-            link_info=_make_link_info(result.traceability), pert_info=pert_info,
-            xlim=_plot_x_limits())
+            link_info=link_info, pert_info=pert_info, xlim=xlim)
         _save(fig, "p2p_modes_unified_{}.png".format(kind))
 
     if RUN_PRODUCTS.get("pd", True) and result.tau_axis.size and result.pd_W.size:
@@ -400,7 +408,9 @@ def run_unified_scenario(kind):
 
 def main(scenarios=None):
     _enable_reference_physics()
-    scenarios = SCENARIO_LABELS if scenarios is None else scenarios
+    if scenarios is None:
+        scenarios = (("baseline",) if cfg.UPDATE2["EXTERNAL_NE_PROVIDER"].get("enable", False)
+                     else SCENARIO_LABELS)
     return [run_unified_scenario(s) for s in scenarios]
 
 

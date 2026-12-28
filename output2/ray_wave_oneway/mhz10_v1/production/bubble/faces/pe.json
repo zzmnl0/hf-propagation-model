@@ -1,0 +1,384 @@
+{
+  "bubble_only": true,
+  "local_body": false,
+  "frequency_hz": 10000000.0,
+  "pe_corrected": true,
+  "section_km": [
+    300.0,
+    1050.0
+  ],
+  "width_km": [
+    10.0,
+    9.0
+  ],
+  "tests": {
+    "base": {
+      "halfwidth_km": [
+        10.0,
+        9.0
+      ],
+      "transverse_samples": 81,
+      "longitudinal_sampling_km": 1.0,
+      "faces": {
+        "s+": {
+          "area_km2": 360.0,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 0.005908197150635327,
+          "flux_peak_out_W_m2": 4.359864493763474e-08,
+          "flux_peak_in_W_m2": 0.0,
+          "flux_peak_abs_xy_km": [
+            -1.25,
+            0.45000000000000107
+          ],
+          "differential_out_W": 0.5227987949400617,
+          "differential_in_W": 0.0,
+          "differential_net_W": 0.5227987949400617,
+          "A_net_W": 0.3437975896238956,
+          "B_net_W": 0.34361727924957863,
+          "cross_net_W": -0.5229791053143787,
+          "power_balance_error_W": 8.8356199856368e-19
+        },
+        "s-": {
+          "area_km2": 360.0,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 3.839517197673372e-06,
+          "flux_peak_out_W_m2": 0.0,
+          "flux_peak_in_W_m2": 1.8393870197007496e-14,
+          "flux_peak_abs_xy_km": [
+            -0.25,
+            0.0
+          ],
+          "differential_out_W": 0.0,
+          "differential_in_W": 1.50945566431717e-07,
+          "differential_net_W": -1.50945566431717e-07,
+          "A_net_W": -0.41010941246634414,
+          "B_net_W": -0.41010948132551045,
+          "cross_net_W": 8.20864001770471e-08,
+          "power_balance_error_W": 8.559033862160085e-19
+        },
+        "u-": {
+          "area_km2": 13630.591489629123,
+          "minimum_jacobian": 0.9835839244771754,
+          "E_peak_V_m": 2.523786446962139e-07,
+          "flux_peak_out_W_m2": 2.4501696223182002e-18,
+          "flux_peak_in_W_m2": 6.304135033886888e-19,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            0.0
+          ],
+          "differential_out_W": 8.072084902989504e-11,
+          "differential_in_W": 5.784122105098471e-12,
+          "differential_net_W": 7.493672692479658e-11,
+          "A_net_W": 8.091624826280917e-11,
+          "B_net_W": 2.7101732872828488e-12,
+          "cross_net_W": -1.5314280190032293e-10,
+          "power_balance_error_W": 1.428982799999178e-26
+        },
+        "u+": {
+          "area_km2": 13369.408510370871,
+          "minimum_jacobian": 0.8643114053146332,
+          "E_peak_V_m": 1.6410728125975037e-06,
+          "flux_peak_out_W_m2": 9.81933297417164e-17,
+          "flux_peak_in_W_m2": 1.9422929600802204e-19,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            -1.3499999999999996
+          ],
+          "differential_out_W": 4.454335950498097e-09,
+          "differential_in_W": 8.707366740548295e-13,
+          "differential_net_W": 4.453465213824042e-09,
+          "A_net_W": 1.1760467434829904e-09,
+          "B_net_W": 1.6688128048083928e-09,
+          "cross_net_W": -3.960699152498639e-09,
+          "power_balance_error_W": 4.911652689236562e-25
+        },
+        "v-": {
+          "area_km2": 14955.228502713591,
+          "minimum_jacobian": 0.8643114053146332,
+          "E_peak_V_m": 1.1241460057027353e-06,
+          "flux_peak_out_W_m2": 2.531109880806429e-17,
+          "flux_peak_in_W_m2": 9.46426170332778e-21,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            1.75
+          ],
+          "differential_out_W": 1.3272892698450349e-09,
+          "differential_in_W": 2.3171852372053996e-13,
+          "differential_net_W": 1.3270575513213143e-09,
+          "A_net_W": 1.0192838344554344e-09,
+          "B_net_W": 1.8391412221882402e-10,
+          "cross_net_W": -2.162427263557925e-09,
+          "power_balance_error_W": 2.1484597046335802e-26
+        },
+        "v+": {
+          "area_km2": 15044.771497286403,
+          "minimum_jacobian": 0.9277313943094719,
+          "E_peak_V_m": 1.2817581755194188e-06,
+          "flux_peak_out_W_m2": 3.057154248782698e-17,
+          "flux_peak_in_W_m2": 2.713780661945543e-20,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            -0.25
+          ],
+          "differential_out_W": 1.4385083795294914e-09,
+          "differential_in_W": 3.022409587033378e-13,
+          "differential_net_W": 1.4382061385707881e-09,
+          "A_net_W": 8.203623118641676e-10,
+          "B_net_W": 2.9247941682454587e-10,
+          "cross_net_W": -1.9660890336104095e-09,
+          "power_balance_error_W": 1.1890914598437588e-25
+        }
+      }
+    },
+    "sampling": {
+      "halfwidth_km": [
+        10.0,
+        9.0
+      ],
+      "transverse_samples": 161,
+      "longitudinal_sampling_km": 0.5,
+      "faces": {
+        "s+": {
+          "area_km2": 359.99999999999994,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 0.005926441829322209,
+          "flux_peak_out_W_m2": 4.387018193720563e-08,
+          "flux_peak_in_W_m2": 0.0,
+          "flux_peak_abs_xy_km": [
+            -1.125,
+            0.45000000000000107
+          ],
+          "differential_out_W": 0.522798794950073,
+          "differential_in_W": 0.0,
+          "differential_net_W": 0.522798794950073,
+          "A_net_W": 0.34379758963084517,
+          "B_net_W": 0.34361727925463653,
+          "cross_net_W": -0.5229791053262816,
+          "power_balance_error_W": 6.736000874196334e-18
+        },
+        "s-": {
+          "area_km2": 359.99999999999994,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 3.841399638634975e-06,
+          "flux_peak_out_W_m2": 0.0,
+          "flux_peak_in_W_m2": 1.8411471522019784e-14,
+          "flux_peak_abs_xy_km": [
+            -0.25,
+            0.11250000000000071
+          ],
+          "differential_out_W": 0.0,
+          "differential_in_W": 1.5094556646697588e-07,
+          "differential_net_W": -1.5094556646697588e-07,
+          "A_net_W": -0.4101094124663453,
+          "B_net_W": -0.41010948132551156,
+          "cross_net_W": 8.208640021971474e-08,
+          "power_balance_error_W": 4.858909302715457e-18
+        },
+        "u-": {
+          "area_km2": 13630.591469614104,
+          "minimum_jacobian": 0.9835839244771754,
+          "E_peak_V_m": 2.523786446962139e-07,
+          "flux_peak_out_W_m2": 2.4561316058859085e-18,
+          "flux_peak_in_W_m2": 7.527462335439964e-19,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            0.11250000000000071
+          ],
+          "differential_out_W": 8.067731641199736e-11,
+          "differential_in_W": 5.880515579214625e-12,
+          "differential_net_W": 7.479680083278274e-11,
+          "A_net_W": 8.087501541569723e-11,
+          "B_net_W": 2.7273182514340504e-12,
+          "cross_net_W": -1.5294449799704592e-10,
+          "power_balance_error_W": 8.433921597496432e-27
+        },
+        "u+": {
+          "area_km2": 13369.40853038589,
+          "minimum_jacobian": 0.8643021295786948,
+          "E_peak_V_m": 1.6410728125975037e-06,
+          "flux_peak_out_W_m2": 9.81933297417164e-17,
+          "flux_peak_in_W_m2": 2.368379964689385e-19,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            -1.3499999999999996
+          ],
+          "differential_out_W": 4.4544236582254955e-09,
+          "differential_in_W": 8.601749420992199e-13,
+          "differential_net_W": 4.453563483283396e-09,
+          "A_net_W": 1.1760538607794789e-09,
+          "B_net_W": 1.6690082358663866e-09,
+          "cross_net_W": -3.960609108196489e-09,
+          "power_balance_error_W": 2.0201934426645732e-25
+        },
+        "v-": {
+          "area_km2": 14955.22853042939,
+          "minimum_jacobian": 0.8643021295786948,
+          "E_peak_V_m": 1.1256505130313904e-06,
+          "flux_peak_out_W_m2": 2.531109880806429e-17,
+          "flux_peak_in_W_m2": 1.1153592497296658e-20,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            1.75
+          ],
+          "differential_out_W": 1.3273034684389755e-09,
+          "differential_in_W": 2.0859112403800053e-13,
+          "differential_net_W": 1.3270948773149374e-09,
+          "A_net_W": 1.0193314020694351e-09,
+          "B_net_W": 1.8391144260375208e-10,
+          "cross_net_W": -2.1625148367806204e-09,
+          "power_balance_error_W": 7.080457279898663e-27
+        },
+        "v+": {
+          "area_km2": 15044.771469570605,
+          "minimum_jacobian": 0.927728787274067,
+          "E_peak_V_m": 1.284416105202829e-06,
+          "flux_peak_out_W_m2": 3.0629897054017374e-17,
+          "flux_peak_in_W_m2": 3.187066747769463e-20,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            -0.375
+          ],
+          "differential_out_W": 1.438644339625498e-09,
+          "differential_in_W": 2.5883487223308994e-13,
+          "differential_net_W": 1.4383855047532648e-09,
+          "A_net_W": 8.204587745193912e-10,
+          "B_net_W": 2.924948991106129e-10,
+          "cross_net_W": -1.966349380162043e-09,
+          "power_balance_error_W": 6.260897256921289e-26
+        }
+      }
+    },
+    "wider": {
+      "halfwidth_km": [
+        12.0,
+        11.0
+      ],
+      "transverse_samples": 81,
+      "longitudinal_sampling_km": 1.0,
+      "faces": {
+        "s+": {
+          "area_km2": 528.0,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 0.005910494488138601,
+          "flux_peak_out_W_m2": 4.363417158931048e-08,
+          "flux_peak_in_W_m2": 0.0,
+          "flux_peak_abs_xy_km": [
+            -1.200000000000001,
+            0.27500000000000036
+          ],
+          "differential_out_W": 0.5227988026669939,
+          "differential_in_W": 0.0,
+          "differential_net_W": 0.5227988026669939,
+          "A_net_W": 0.34379759286016076,
+          "B_net_W": 0.3436172815495415,
+          "cross_net_W": -0.5229791139776132,
+          "power_balance_error_W": 3.105877673411008e-18
+        },
+        "s-": {
+          "area_km2": 528.0,
+          "minimum_jacobian": 1.0,
+          "E_peak_V_m": 3.838788074035373e-06,
+          "flux_peak_out_W_m2": 0.0,
+          "flux_peak_in_W_m2": 1.8386325284299017e-14,
+          "flux_peak_abs_xy_km": [
+            -0.3000000000000007,
+            0.0
+          ],
+          "differential_out_W": 0.0,
+          "differential_in_W": 1.509455662813624e-07,
+          "differential_net_W": -1.509455662813624e-07,
+          "A_net_W": -0.4101094124664293,
+          "B_net_W": -0.41010948132559555,
+          "cross_net_W": 8.208640005198933e-08,
+          "power_balance_error_W": 4.341161715976812e-18
+        },
+        "u-": {
+          "area_km2": 16691.534184789383,
+          "minimum_jacobian": 0.9802158711701842,
+          "E_peak_V_m": 2.1439432089369973e-07,
+          "flux_peak_out_W_m2": 8.619458574275083e-19,
+          "flux_peak_in_W_m2": 5.443871414177819e-19,
+          "flux_peak_abs_xy_km": [
+            976.0,
+            0.0
+          ],
+          "differential_out_W": 1.6909059273021113e-11,
+          "differential_in_W": 3.482871654877045e-12,
+          "differential_net_W": 1.3426187618144065e-11,
+          "A_net_W": 8.8373402592764e-12,
+          "B_net_W": 3.113443038455163e-12,
+          "cross_net_W": -1.9150084838965303e-11,
+          "power_balance_error_W": 4.147785690512345e-27
+        },
+        "u+": {
+          "area_km2": 16308.465815210615,
+          "minimum_jacobian": 0.8364689419412207,
+          "E_peak_V_m": 1.7894983669792946e-07,
+          "flux_peak_out_W_m2": 1.6605885607805915e-18,
+          "flux_peak_in_W_m2": 1.495803949798088e-20,
+          "flux_peak_abs_xy_km": [
+            1050.0,
+            -0.8249999999999993
+          ],
+          "differential_out_W": 1.469360004406966e-11,
+          "differential_in_W": 7.162207537467577e-14,
+          "differential_net_W": 1.4621977968694983e-11,
+          "A_net_W": 8.484094382432523e-12,
+          "B_net_W": 9.231462067350226e-12,
+          "cross_net_W": -1.387461028377728e-11,
+          "power_balance_error_W": 6.406720318796237e-28
+        },
+        "v-": {
+          "area_km2": 17934.33513731327,
+          "minimum_jacobian": 0.8364689419412207,
+          "E_peak_V_m": 3.2521373759450674e-08,
+          "flux_peak_out_W_m2": 3.943695554727247e-20,
+          "flux_peak_in_W_m2": 2.0357551251916564e-21,
+          "flux_peak_abs_xy_km": [
+            960.0,
+            5.699999999999999
+          ],
+          "differential_out_W": 1.334329609063735e-11,
+          "differential_in_W": 6.223661987514187e-14,
+          "differential_net_W": 1.3281059470762208e-11,
+          "A_net_W": 7.897177394963332e-12,
+          "B_net_W": 5.587289750507494e-12,
+          "cross_net_W": -1.5590947115218044e-11,
+          "power_balance_error_W": 8.682247173478561e-29
+        },
+        "v+": {
+          "area_km2": 18065.664862686725,
+          "minimum_jacobian": 0.9139822908253553,
+          "E_peak_V_m": 3.2328410449003233e-08,
+          "flux_peak_out_W_m2": 2.3213435858645693e-20,
+          "flux_peak_in_W_m2": 2.059275499686007e-21,
+          "flux_peak_abs_xy_km": [
+            863.0,
+            -0.5999999999999996
+          ],
+          "differential_out_W": 2.618406391043718e-12,
+          "differential_in_W": 3.7376544222316255e-14,
+          "differential_net_W": 2.581029846821402e-12,
+          "A_net_W": 1.7300837185813492e-12,
+          "B_net_W": 8.078009780584643e-13,
+          "cross_net_W": -3.5033125873442867e-12,
+          "power_balance_error_W": 2.2128280674696945e-29
+        }
+      }
+    }
+  },
+  "collisional_heating": {
+    "A": {
+      "volume_dissipated_W": 0.06648653965473705,
+      "incoming_minus_outgoing_W": 0.06631181973878109,
+      "volume_minus_surface_W": 0.00017471991595596759,
+      "relative_difference_percent": 0.2634823122698693
+    },
+    "B": {
+      "volume_dissipated_W": 0.06665633098617219,
+      "incoming_minus_outgoing_W": 0.06649219992273313,
+      "volume_minus_surface_W": 0.00016413106343905748,
+      "relative_difference_percent": 0.24684258248304225
+    }
+  }
+}

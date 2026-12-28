@@ -1,0 +1,48 @@
+{
+  "pdf": "D:\\code11\\IRI01\\IRI03\\TID\\code\\output2\\ray_wave_oneway\\mhz10_v1\\production\\figure_checks\\bubble_rx_delay.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 52,
+  "text_trace_count": 77,
+  "stroke_path_count": 67,
+  "filled_region_count": 57,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 1,
+    "warn": 0,
+    "contained_fill_overlays": 5,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-page-clipping",
+      "page": 1,
+      "message": "Text extends beyond the final PDF page boundary",
+      "text": "各自落点",
+      "text_bbox": [
+        -1.812000036239624,
+        69.68518829345703,
+        34.1879997253418,
+        78.68518829345703
+      ],
+      "other_text": null,
+      "other_bbox": [
+        0.0,
+        0.0,
+        763.2000122070312,
+        550.7999877929688
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        13
+      ]
+    }
+  ]
+}

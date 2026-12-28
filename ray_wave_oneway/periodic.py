@@ -23,11 +23,18 @@ from models.vector_pe_3d import (
 )
 
 
-def _periodic_k_matrix(count, period):
+def _periodic_k_matrix(count, period, carrier=0.0):
     modes = np.fft.fftfreq(count) * count
     grid = np.arange(count)
     fourier = np.exp(2j * np.pi * np.outer(grid, modes) / count) / np.sqrt(count)
-    return fourier @ np.diag(2 * np.pi * modes / period) @ fourier.conj().T
+    derivative = fourier @ np.diag(2 * np.pi * modes / period) @ fourier.conj().T
+    if carrier == 0.0:
+        return derivative
+    # Physical nodal Bloch fields are P times the periodic envelope.  This
+    # conjugation makes exp(i*(carrier + G)*x) an eigenvector of the operator.
+    phase = np.exp(1j * carrier * period * grid / count)
+    shifted = derivative + carrier * np.eye(count)
+    return phase[:, None] * shifted * phase.conj()[None, :]
 
 
 def _port_matrix(window, side, direction):
@@ -114,7 +121,7 @@ class PeriodicSlabResult:
                      * simpson(integrand, x=distance))
 
 
-def solve_periodic_slab(window, layer, ne_grid_m3):
+def solve_periodic_slab(window, layer, ne_grid_m3, *, background_ne_m3=None):
     """Return complete 4N-port S/S0 for the S2 window's periodic spectrum."""
     ne = np.asarray(ne_grid_m3, dtype=float)
     if (ne.ndim != 2 or ne.shape[0] != ne.shape[1] or ne.shape[0] < 3
@@ -135,10 +142,14 @@ def solve_periodic_slab(window, layer, ne_grid_m3):
         raise ValueError("periodic slab and exterior use inconsistent AH settings")
     basis = window["basis"]
     periods = window["periods_m"]
-    ku = kron(csc_matrix(_periodic_k_matrix(size, periods[0])), eye(size, format="csc"), format="csc")
-    kv = kron(eye(size, format="csc"), csc_matrix(_periodic_k_matrix(size, periods[1])), format="csc")
+    carrier = window.get("carrier_kuv_rad_m", np.zeros(2))
+    ku = kron(csc_matrix(_periodic_k_matrix(size, periods[0], carrier[0])), eye(size, format="csc"), format="csc")
+    kv = kron(eye(size, format="csc"), csc_matrix(_periodic_k_matrix(size, periods[1], carrier[1])), format="csc")
     epsilon, matrix, es_ops, scale = _operator(ne, layer, basis, ku, kv)
-    _, matrix0, _, _ = _operator(np.full_like(ne, left.Ne_m3), left, basis, ku, kv)
+    background_ne = left.Ne_m3 if background_ne_m3 is None else float(background_ne_m3)
+    if not np.isfinite(background_ne) or background_ne < 0:
+        raise ValueError("background density must be finite and nonnegative")
+    _, matrix0, _, _ = _operator(np.full_like(ne, background_ne), left, basis, ku, kv)
     lf = scale[:, None] * _port_matrix(window, "left", "forward")
     lb = scale[:, None] * _port_matrix(window, "left", "backward")
     rf = scale[:, None] * _port_matrix(window, "right", "forward")

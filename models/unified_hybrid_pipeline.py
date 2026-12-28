@@ -19,6 +19,8 @@ from utils import (enu_basis, free_space_loss_dB, haversine_km,
                    radar_equation_W, rx_enu_residual,
                    rx_enu_residual_wgs84, to_dBW)
 from .pd_spectrum import build_pd_spectrum, identify_main_mode
+from .ne_provider_composite import CompositeWGS84NeProvider3D
+from .ne_provider_fnda_shape import ShapePreservingFndaNeProvider3D
 from .ne_provider_geocentric import (
     GeocentricNeProvider3D,
     WGS84NeProviderAdapter,
@@ -35,20 +37,22 @@ from .ray_tracer_ah_3d_ecef import (
 
 @dataclass
 class UnifiedPropagationRequest:
+    """TX/RX lat, lon, height use the selected coordinate model."""
+
     scenario: str
     provider: GeocentricNeProvider3D
-    tx_geocentric: tuple = cfg.TX_GEOCENTRIC
-    rx_geocentric: tuple = cfg.RX_GEOCENTRIC
-    bearing_deg: float = cfg.LINK_BEARING_DEG
+    tx_geocentric: tuple | None = None
+    rx_geocentric: tuple | None = None
+    bearing_deg: float = field(default_factory=lambda: cfg.LINK_BEARING_DEG)
     earth_radius_km: float = cfg.RE_KM
-    freq_MHz: float = cfg.FREQ_MHZ
+    freq_MHz: float = field(default_factory=lambda: cfg.FREQ_MHZ)
     x_km: Any = field(default_factory=lambda: cfg.BG_X)
     z_km: Any = field(default_factory=lambda: cfg.BG_Z)
     rt_config: dict = field(default_factory=lambda: dict(cfg.RT_3D))
     p2p_config: dict = field(default_factory=lambda: dict(cfg.P2P_3D))
     solver: str = "ah3d_ecef"
-    coordinate_model: str = cfg.UPDATE2.get(
-        "AH3D_COORDINATE_MODEL", WGS84_COORDINATE_MODEL)
+    coordinate_model: str = field(default_factory=lambda: cfg.UPDATE2.get(
+        "AH3D_COORDINATE_MODEL", WGS84_COORDINATE_MODEL))
     observable_type: str = "communication_oneway"
     pd_method: str = "gaussian"
     pd_delay_key: str = "tau_ms"
@@ -60,6 +64,14 @@ class UnifiedPropagationRequest:
     make_p2p: bool = True
     make_pd: bool = True
     plasma_coefficient: float | None = None
+
+    def __post_init__(self):
+        if self.tx_geocentric is None or self.rx_geocentric is None:
+            tx, rx = cfg.ah3d_station_positions(self.coordinate_model)
+            if self.tx_geocentric is None:
+                self.tx_geocentric = tx
+            if self.rx_geocentric is None:
+                self.rx_geocentric = rx
 
 
 @dataclass
@@ -158,18 +170,31 @@ def _geomagnetic_provider(request: UnifiedPropagationRequest):
     if request.coordinate_model != WGS84_COORDINATE_MODEL:
         return None
     settings = cfg.UPDATE2.get("AH3D_GEOMAG_GRID", {})
-    epoch = cfg.IRI_DT
+    horizontal_step = float(settings.get("horizontal_step_deg", 1.0))
+    if isinstance(request.provider, CompositeWGS84NeProvider3D):
+        metadata = request.provider.get_metadata()
+        lat_min, lat_max = metadata["latitude_bounds_deg"]
+        lon_min, lon_max = metadata["longitude_bounds_deg"]
+        return _igrf_grid_cached(
+            lat_min, lon_min, lat_max, lon_max, metadata["height_bounds_km"][1],
+            metadata["epoch_utc"][:-1], horizontal_step, horizontal_step,
+            float(settings.get("height_step_km", 25.0)),
+        )
     return _igrf_grid_cached(
         float(request.tx_geocentric[0]), float(request.tx_geocentric[1]),
         float(request.rx_geocentric[0]), float(request.rx_geocentric[1]),
-        float(request.rt_config["z_stop_km"]), epoch.isoformat(),
+        float(request.rt_config["z_stop_km"]), cfg.IRI_DT.isoformat(),
         float(settings.get("horizontal_margin_deg", 5.0)),
-        float(settings.get("horizontal_step_deg", 1.0)),
+        horizontal_step,
         float(settings.get("height_step_km", 25.0)),
     )
 
 
 def _physical_ne_provider(request: UnifiedPropagationRequest):
+    if isinstance(request.provider, CompositeWGS84NeProvider3D):
+        if request.coordinate_model != WGS84_COORDINATE_MODEL:
+            raise ValueError("IRI2020/FNDA composite Ne requires WGS84 AH3D coordinates")
+        return request.provider
     if request.coordinate_model == WGS84_COORDINATE_MODEL:
         return WGS84NeProviderAdapter(request.provider)
     if request.coordinate_model == COORDINATE_MODEL:
@@ -186,16 +211,16 @@ def _formal_l2_profile(profile: str | None = None) -> str:
     configured = cfg.UPDATE2.get("AH3D_INTEGRATION", {}).get(cfg.AH3D_L2_PROFILE)
     if configured != cfg.AH3D_L2_SETTINGS:
         raise ValueError("formal AH3D requires the canonical L2 integration settings")
-    base = float(cfg.UPDATE2.get("AH3D_SPATIAL_FD_BASE_KM",
-                                 cfg.AH3D_L2_SPATIAL_FD_BASE_KM))
-    if not np.isfinite(base) or base <= 0.0 or base > cfg.AH3D_L2_SPATIAL_FD_BASE_KM:
-        raise ValueError("formal AH3D spatial FD base must be positive and no larger than L2")
+    cfg.ah3d_research_spatial_fd_base_km()
     return str(name)
 
 
 def _ah_model(request: UnifiedPropagationRequest, wave_mode: str,
               profile: str | None = None) -> RefractiveIndexAH3DECEF:
     profile = _formal_l2_profile(profile)
+    if (isinstance(request.provider, CompositeWGS84NeProvider3D)
+            and not isinstance(request.provider, ShapePreservingFndaNeProvider3D)):
+        raise ValueError("cubic/quintic FNDA composite fields are diagnostic only; use the shape-preserving main band")
     component_scales = [
         float(component["minimum_structure_scale_km"])
         for component in request.provider.get_metadata().get("components", [])
@@ -204,11 +229,9 @@ def _ah_model(request: UnifiedPropagationRequest, wave_mode: str,
     ]
     compatibility = cfg.UPDATE2["PHARLAP_RADIAL_B0"]
     compatibility_mode = "pharlap_radial_b0" if compatibility["enable"] else None
-    spatial_fd_base_km = min(
-        float(compatibility["spatial_fd_base_km"]) if compatibility_mode else
-        float(cfg.UPDATE2.get("AH3D_SPATIAL_FD_BASE_KM",
-                              cfg.AH3D_L2_SPATIAL_FD_BASE_KM)),
-        min(component_scales, default=30.0) / 60.0)
+    base = (float(compatibility["spatial_fd_base_km"]) if compatibility_mode else
+            cfg.ah3d_research_spatial_fd_base_km())
+    spatial_fd_base_km = min(base, min(component_scales, default=30.0) / 60.0)
     physical_provider = _physical_ne_provider(request)
     geomagnetic_provider = _geomagnetic_provider(request)
     return RefractiveIndexAH3DECEF(
@@ -497,6 +520,10 @@ def reject_archived_physics() -> None:
 
 def run_unified_pipeline(request: UnifiedPropagationRequest) -> UnifiedPropagationResult:
     reject_archived_physics()
+    compatibility = cfg.UPDATE2["PHARLAP_RADIAL_B0"]
+    if compatibility["enable"] and not (
+            0.0 < float(compatibility["spatial_fd_base_km"]) <= cfg.AH3D_RESEARCH_SPATIAL_FD_BASE_KM):
+        raise ValueError("coarser PH radial compatibility requires explicit diagnostic tracing")
     _formal_l2_profile()
     p2p_profile = _formal_l2_profile(request.p2p_config.get("solve_profile"))
     final_profile = _formal_l2_profile(request.p2p_config.get("final_retrace_profile"))
@@ -509,6 +536,8 @@ def run_unified_pipeline(request: UnifiedPropagationRequest) -> UnifiedPropagati
     if request.apply_ray_pe_reference:
         raise RuntimeError(
             "formal ECEF pipeline rejects archived local_2p5d PE; migrate it before use")
+    if isinstance(request.provider, CompositeWGS84NeProvider3D):
+        _physical_ne_provider(request)
     provider_meta = request.provider.get_metadata()
     Ne_2d = request.provider.sample_link_plane(
         request.tx_geocentric, request.bearing_deg,

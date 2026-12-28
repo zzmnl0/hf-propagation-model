@@ -12,8 +12,11 @@ from typing import Iterable
 import numpy as np
 
 from .ionosphere_model import IonosphereModel
+from .ne_provider_composite import CompositeWGS84NeProvider3D
+from .ne_provider_fnda_shape import ShapePreservingFndaNeProvider3D
 from .ne_provider_geocentric import (
     ExternalGeocentricNeProvider3D,
+    GeocentricNeProvider3D,
     GeocentricLinkGridNeProvider3D,
     GeocentricParameterizedIonosphere3DProvider,
 )
@@ -109,7 +112,7 @@ class ScenarioProviderFactory:
 
     def create(self, scenario: str = "baseline", *, components: Iterable[str] | None = None,
                seed: int | None = 0, t_s: float = 0.0,
-               validation: bool = True) -> GeocentricParameterizedIonosphere3DProvider:
+               validation: bool = True) -> GeocentricNeProvider3D:
         label = normalize_scenario_label(scenario)
         requested = SCENARIO_COMPONENTS[label] if components is None else tuple(
             str(v).strip().lower().replace("-", "") for v in components)
@@ -130,7 +133,15 @@ class ScenarioProviderFactory:
                     "external Ne already contains unknown irregularities; scenario components must be empty")
             path = external_cfg.get("path")
             if not path:
-                raise ValueError("external geocentric Ne requires an explicit NPZ path")
+                raise ValueError("external Ne requires an explicit NPZ path")
+            if external_cfg.get("source") == ShapePreservingFndaNeProvider3D.name:
+                return ShapePreservingFndaNeProvider3D(
+                    path, self.cfg.RE_KM,
+                    blend_top_km=external_cfg.get("blend_top_km", 160))
+            if external_cfg.get("source") == CompositeWGS84NeProvider3D.name:
+                return CompositeWGS84NeProvider3D(
+                    path, self.cfg.RE_KM,
+                    blend_top_km=external_cfg.get("blend_top_km", 160))
             provider = ExternalGeocentricNeProvider3D(path)
             metadata = provider.get_metadata()
             if float(metadata["earth_radius_km"]) != float(self.cfg.RE_KM):

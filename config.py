@@ -18,7 +18,8 @@ EPS0   = 8.854e-12    # Vacuum permittivity [F/m]
 K_FP   = 8.980        # fp [Hz] = K_FP * sqrt(Ne [m⁻³])
 AH3D_PLASMA_COEFFICIENT_SI = 80.61638587963631  # Hz^2 m^3; accepted SI_AFFINE frozen reference.
 AH3D_L2_PROFILE = 'L2'
-AH3D_L2_SPATIAL_FD_BASE_KM = 0.03125
+AH3D_L2_SPATIAL_FD_BASE_KM = 0.03125  # Explicit nominal-step diagnostic.
+AH3D_RESEARCH_SPATIAL_FD_BASE_KM = 0.015625
 AH3D_L2_SETTINGS = {
     'rtol': 1.0e-10, 'atol_r_km': 1.0e-8, 'atol_p': 1.0e-12,
     'ds_min_km': 0.002, 'ds_max_km': 0.5,
@@ -31,11 +32,11 @@ EARTH_MODEL = {
     'coordinate_system': 'geocentric_spherical',
     'height_reference': 'above_spherical_earth',
 }
-TX_LAT    = 30.0           # Geocentric latitude [deg]
+TX_LAT    = 30.0           # Latitude of the configured ground station in the selected datum [deg]
 TX_LON    = 120.0          # East longitude [deg]
 TX_HEIGHT_KM = 0.0
-RX_RANGE  = 1169.0         # Derived great-circle distance [km]
-LINK_BEARING_DEG = 0.0     # Clockwise from geocentric North [deg]
+RX_RANGE  = 1169.0         # Surface geodesic distance in the selected Earth model [km]
+LINK_BEARING_DEG = 0.0     # Clockwise from local north [deg]
 
 
 def _config_spherical_destination(lat_deg, lon_deg, bearing_deg, distance_km):
@@ -54,6 +55,19 @@ RX_LAT, RX_LON = _config_spherical_destination(
 RX_HEIGHT_KM = 0.0
 TX_GEOCENTRIC = (TX_LAT, TX_LON, TX_HEIGHT_KM)
 RX_GEOCENTRIC = (RX_LAT, RX_LON, RX_HEIGHT_KM)
+TX_WGS84 = (TX_LAT, TX_LON, TX_HEIGHT_KM)  # Geodetic latitude, longitude, ellipsoid height [km].
+
+
+def ah3d_station_positions(coordinate_model):
+    if coordinate_model == 'wgs84_geodetic_ecef':
+        from pyproj import Geod
+
+        lat, lon, _ = TX_WGS84
+        rx_lon, rx_lat, _ = Geod(ellps='WGS84').fwd(lon, lat, LINK_BEARING_DEG, 1000 * RX_RANGE)
+        return TX_WGS84, (rx_lat, rx_lon, RX_HEIGHT_KM)
+    if coordinate_model == 'geocentric_spherical_ecef':
+        return TX_GEOCENTRIC, RX_GEOCENTRIC
+    raise ValueError(f'Unsupported AH3D station coordinate model: {coordinate_model}')
 
 # Archived local-link coordinates are retained only for legacy/ reproduction.
 # Formal production entry points must not consume these aliases.
@@ -384,7 +398,7 @@ UPDATE2 = {
         'height_step_km': 25.0,
     },
     'AH3D_INTEGRATION_PROFILE': AH3D_L2_PROFILE,
-    'AH3D_SPATIAL_FD_BASE_KM': AH3D_L2_SPATIAL_FD_BASE_KM,
+    'AH3D_SPATIAL_FD_BASE_KM': AH3D_RESEARCH_SPATIAL_FD_BASE_KM,
     'AH3D_INTEGRATION': {
         AH3D_L2_PROFILE: dict(AH3D_L2_SETTINGS),
         'smoke': {'rtol': 3.0e-5, 'atol_r_km': 1.0e-3, 'atol_k': 1.0e-7,
@@ -442,6 +456,13 @@ UPDATE2 = {
         'clutter_class': 'surface_bragg',
     },
 }
+
+def ah3d_research_spatial_fd_base_km() -> float:
+    step = float(UPDATE2.get('AH3D_SPATIAL_FD_BASE_KM', AH3D_RESEARCH_SPATIAL_FD_BASE_KM))
+    if not 0.0 < step <= AH3D_RESEARCH_SPATIAL_FD_BASE_KM:
+        raise ValueError('formal AH3D spatial FD base must be positive and at most 15.625 m')
+    return step
+
 
 # ── Spread-F parameters (Phase 3, Rino 1979) ─────────────────────────────────
 SPREAD_F = {

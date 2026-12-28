@@ -3,18 +3,12 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from config import AH3D_L2_SETTINGS, ah3d_research_spatial_fd_base_km
 
-# These values belong to this route; they are not read from the original AH
-# UPDATE2 profile.  Pass the finite-difference values explicitly to each model.
-ONEWAY_L2_SETTINGS = {
-    "rtol": 1.0e-10,
-    "atol_r_km": 1.0e-8,
-    "atol_p": 1.0e-12,
-    "ds_min_km": 0.002,
-    "ds_max_km": 0.5,
-}
+# Record the one-way solver settings alongside the shared AH difference step.
+ONEWAY_L2_SETTINGS = dict(AH3D_L2_SETTINGS)
 ONEWAY_AH_FD_SETTINGS = {
-    "spatial_fd_base_km": 0.03125,
+    "spatial_fd_base_km": ah3d_research_spatial_fd_base_km(),
     "spatial_fd_scales": (0.5, 1.0, 2.0),
     "spatial_fd_stability_rtol": 0.02,
     "spatial_fd_stability_atol_n2_per_km": 2.0e-5,

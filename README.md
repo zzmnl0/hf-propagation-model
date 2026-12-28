@@ -1,5 +1,151 @@
 # AH 单程反射＋散射
 
+## S5d：TID 与 bubble 背景的 X 模链路
+
+S5d 沿用固定 8 MHz 发射源、局域结构及接收点，对 `tid05` 和 `bubble05` 分别新算 X 模完整射线、有限束和局部磁化散射响应。各背景使用独立输出目录；X 模局域窗口以所选背景 Provider 计算介质，局域增量的幅度基准沿用既有 smooth Chapman 定义。
+
+[S5d 独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S5d-review.md) 的决定为 **ACCEPT**，适用于本次 8 MHz、静态 `tid05`／`bubble05` 背景、固定源和固定接收端的单程 X 入射与 X 同模接收案例。
+
+通过正常入口计算时，以下示例以 `tid05` 为例；将背景名及目录中的 `tid05` 换为 `bubble05` 即可计算另一背景：
+
+```powershell
+$out = 'output2/ray_wave_oneway/s5/s5d_x_backgrounds/tid05'
+python -m ray_wave_oneway --case fullpath-x --source --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --ray 0 --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --other-rays --workers 3 --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --assemble --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --beam --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --window --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --branch-diagnostics --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --medium-diagnostics --background tid05 --output-dir $out
+python -m ray_wave_oneway --case fullpath-x --controls --workers 2 --background tid05 --output-dir $out
+python -m ray_wave_oneway.s5c_results --background tid05 --output-dir $out
+```
+
+汇总还需先生成对应背景的 PHaRLAP 对照结果，详见 S5d 实施记录。改变介质、源或接收合同后应新算受影响的射线及束；合同不匹配的缓存不会被当成新案例使用。
+
+## S5c：smooth 背景 X 模单程主例
+
+S5c 在独立单程路线增加 8 MHz、smooth 背景的 X 入射到 X 接收链路：1 W X 极化矢量源、9 条完整介质路径、有限束、局部磁化散射窗和固定 X 接收模板。它与 O 案例共用源位置、标量波前、RX 几何及空间载波，但源和接收偏振分别选用对应的 O／X 模式。输出保存于 `output2/ray_wave_oneway/s5/s5c_modes/`；[实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S5c-report.md) 记录同参数 PHaRLAP X 对照和误差预算，阶段验收以独立审查为准。
+
+[S5c 独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S5c-review.md) 的决定为 **ACCEPT**，范围为本次 8 MHz、smooth Chapman 背景的单程 X 入射与 X 同模接收主例；其他背景、一般跨模接收及单程整体完成情况不在该结论范围内。
+
+重放既有、尚无介质合同元数据的 S5c smooth X 有限束时，显式启用旧数据回放：
+
+```powershell
+python -m ray_wave_oneway --case fullpath-x --window --allow-legacy-smooth
+python -m ray_wave_oneway.s5c_results --allow-legacy-smooth
+python tests/_verify_oneway_s5c.py
+```
+
+新计算的 smooth、tid05 和 bubble05 X 射线及有限束包含可读的介质、源和接收几何合同，正常复用时自动核对；不同介质不会因为源和接收点相同而共用射线。`--allow-legacy-smooth` 只用于明确回放没有合同的旧 smooth 数据，不适用于 TID 或 bubble，也不将旧数据标记为已通过介质合同验证。
+
+静态案例的局域 O 模和反向出口作为遗漏通道记录，不能解释为固定 RX 的 O 模接收功率。`observables.csv` 包含路径、群时延、顶高、相位来波方向、功率和有效损耗；本案例不计算 Doppler 谱。当前微小功率变化的估计误差界跨越零，其方向尚未分辨。
+
+从头计算可选择新的输出目录，在各命令后增加相同的 `--output-dir <目录>`：依次运行 `python -m ray_wave_oneway.s5c_modes --source`、`--ray 0`、`--other-rays --workers 3`、`--assemble`、`--beam`、`--branch-diagnostics`；再从 `--case fullpath-x --window` 运行主窗，以 `s5c_modes --controls --workers 2` 和 `--o-regression` 计算数值控制。PH 输入由 `python -m ray_wave_oneway.s5c_pharlap input` 生成，以安装版 MATLAB 执行 `ray_wave_oneway/matlab/oneway_s5c_pharlap.m` 后运行同模块的 `compare`；最后运行 `s5c_results` 与上述专项测试。图表可由 `python viz/plot_oneway_s5c.py` 根据已保存结果重建。
+
+## S5b：参数化 bubble 背景
+
+S5b 在独立单程路线中增加一个场向参数化高斯耗减背景，以同一地面源、固定接收面和局域散射体重新计算 O 模完整路径、有限束和散射响应。背景轴在泡状体中心处与背景模型的局部磁场对齐，随后在 Provider 的链路坐标中保持固定；本例使用设定的恒定模型磁场，该结构不表示全域沿真实磁力线跟随。泡状体高斯标准差尺度与局部散射增量使用的 e 折尺度分别定义。当前算例与独立审查状态见 [S5b 方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S5b-plan.md) 和 [S5b 实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S5b-report.md)。
+
+已有完整射线和有限束时，从正常入口重新求解主散射窗与固定 RX 相干积分：
+
+```powershell
+python -m ray_wave_oneway --case fullpath-bubble --window
+python -m ray_wave_oneway.s5b_results
+python tests/_verify_oneway_s5b.py
+python viz/plot_oneway_s5b.py
+```
+
+图表脚本读取已保存的案例与 PHaRLAP 结果，生成[完整路径背景对比](output2/ray_wave_oneway/s5/s5b_backgrounds/fig_s5b_fullpath_backgrounds.png)、[传播参数表](output2/ray_wave_oneway/s5/s5b_backgrounds/fig_s5b_parameter_table.png)和 [PHaRLAP 路径误差图](output2/ray_wave_oneway/s5/s5b_backgrounds/fig_s5b_pharlap_comparison.png)，无需重新积分路径。
+
+从零重算可使用一个新的输出目录，保留现有结果；以下每条命令的 `--output-dir` 均显式指向该目录：
+
+```powershell
+$s5bOut = 'output2/ray_wave_oneway/s5/s5b_reproduction'
+python -m ray_wave_oneway.s5b_background --check-density --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_background --all --workers 3 --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_background --ray 0 --zero --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_background --assemble --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_background --beam --output-dir $s5bOut
+python -m ray_wave_oneway --case fullpath-bubble --window --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_background --controls --workers 2 --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_pharlap all --output-dir $s5bOut
+python -m ray_wave_oneway.s5b_results --output-dir $s5bOut
+python tests/_verify_oneway_s5b.py --output-dir $s5bOut
+```
+
+本轮前六条新算射线在逐文件元数据字段添加前启动，其来源由同轮预先写入的模型清单和完成日志记录；这六条无逐文件物理元数据的旧格式文件不会作为未来计算的可复用缓存，因此不能在原成果目录直接重跑 `--all`。新目录中新算的每条射线均包含物理元数据。
+
+## 单程完整路径统一入口（S5a）
+
+当前主线继续完善单程：v0.1 为限定范围的阶段验收，单程全部能力完成后再启动双程。背景／模式及完整运行链路的剩余工作见[总体计划 v1.48](tasks/AH3D-ONEWAY-HYBRID-20261105-plan.md)。
+
+2026-11-11：S5a 实施与声明适用域的参数化 O 模单程 v0.1 已独立 ACCEPT。[版本适用域与冻结接口](tasks/AH3D-ONEWAY-HYBRID-20261105-S5-acceptance.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S5a-review.md)
+
+在原 AH 入口之外，通过独立的 `ray_wave_oneway` 路线运行三个完整路径参数化 O 模案例：
+
+```powershell
+python -B -m ray_wave_oneway --case fullpath-oneway --background all --output-dir output2/ray_wave_oneway/s5/s5a_fullpath
+python -B tests/_verify_oneway_suite_s5a.py --fresh
+```
+
+默认重新求解局域磁化 Maxwell 窗和固定 RX 积分，复用 S4y 保存的完整九射线、波束及模拟源／接收合同；输入资产及既有 PHaRLAP、宽带和漂移谱证据的来源写入结果。可选择 `--background smooth|tid01|tid05`；增加 `--reuse-results` 显式读取 S4y 现有案例，结果标识为复用。输出目录须与原 S4y 目录分开。输出为每例原生 JSON／NPZ、统一 `summary.json`、`observables.csv` 与 `results.md`。
+
+`L_total = L_bg + L_sc,eff` 基于同一模拟源、固定 RX 上的相干总功率定义。有效散射损耗含相干交叉项，允许为负；误差估计沿用相同输入下已完成的有限采样比较。输出中的 `group_delay_ms` 取完整 AH 中心射线的 `path_group_time_s[-1]`，单位换算为 ms；总接收复响应的相位斜率时延需由相应频率响应另行计算。当前为指定参数化背景、固定模拟端口与 O 模主支的 S5a 整合，真实天线标定、实测验证和整个 S5 总体验收另行记录。[S5a 方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S5a-plan.md)
+
+## S4y 完整路径参数化案例与正式图表
+
+独立审查 ACCEPT 覆盖本阶段单程、O 模主支、参数化三背景与固定接收模态，以及相应宽带／漂移谱、稿件和图册。[S4y 独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4y-review.md)
+
+S4y 已完成三背景完整路径、固定 RX 复场、静态宽带及漂移密度扰动谱的重算，稿图整合完成，指定参数化算例已通过独立审查 ACCEPT。正式图表统一使用源面至固定 RX 面的完整介质输运。三背景与 PHaRLAP 的中心 O 射线路径 RMS 差为 0.265／0.460／0.456 m，RX 面交点差为 0.714／0.995／0.916 m，群时延差为 1.678／6.424／5.409 ns。5% TID 与平滑背景的固定端口背景功率相差 41.35 dB。
+
+局域散射结构命名为“参数化各向异性高斯电子密度扰动”，形状、200／4000／1200 m 的 1/e 尺度和 5% 参考幅度为数值案例设定。三背景共用同一密度增量分布，漂移谱取 60 m/s、40 s、16 kHz。完整路径频率锚点配合独立持出点检验和逐频逐慢时局域窗，静态／动态差分复谱的有限采样组合估计为 0.20491%／0.21927%。
+        
+正式材料见[阶段稿件](tasks/AH3D-ONEWAY-HYBRID-20261105-stage-briefing.md)、[六页图表册](output2/ray_wave_oneway/briefing_fullpath_20261109/stage_briefing_figures.pdf)、[传播与相干响应表](output2/ray_wave_oneway/briefing_fullpath_20261109/parameter_tables.md)及[谱参数表](output2/ray_wave_oneway/briefing_fullpath_20261109/spectrum_parameter_table.md)。三背景按列对照，采用离散彩虹色标与50%透明度。总体计划为v1.46，实施详见[S4y报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4y-report.md)。
+
+```powershell
+python -B -m ray_wave_oneway.s4y_fullpath rays --case smooth
+python -B -m ray_wave_oneway.s4y_fullpath beam --case smooth
+python -B -m ray_wave_oneway.s4y_fullpath case --case smooth
+python -B -m ray_wave_oneway.s4y_pharlap all
+python -B -m ray_wave_oneway.s4y_dynamic complete
+python -B viz/plot_oneway_stage_briefing.py
+```
+
+## 历史阶段记录
+
+以下按原阶段保留执行记录，当前汇报采用上列S4y完整路径产物。
+
+S4x 已补算三背景从地面发射、经反射至首次球面落地的完整 AH／PH 背景路径。共同物理输入下，全程路径 RMS 差为 0.374／0.417／0.421 m，落点差为 0.867／0.996／0.884 m。同地面发射、同常数的完整 AH 与低层近似另作自身对照，固定 RX 面交点观测差为 1.52／0.205／0.214 mm，群时延观测差为 −0.230／−1.427／−1.508 ps。5% TID 的单档步长控制差为 3.90 mm、3.05 ps。球面地表与固定 RX 切平面分别定义，5% TID 两者的继续传播群时延约为 28.84 ns。[S4x 方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4x-plan.md) [完整对照表](output2/ray_wave_oneway/briefing_20261109/full_path_validation_tables.md)
+
+S4w 已完成平滑 Chapman、1% TID 和 5% TID 的同参数 PHaRLAP 背景 O 波反射段对照。两端采用 6371 km 球地、8 MHz、同一完整入口状态及物理背景，AH 隔离参考匹配 PH 静态推断的两项常数。三背景三维路径 RMS 差为 0.338／0.400／0.330 m，最大差为 0.991／0.908／0.884 m。参数合同、沿迹介质差和九项传播误差见 [S4w 报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4w-report.md)及[可编辑 PH 误差表](output2/ray_wave_oneway/briefing_20261109/pharlap_error_table.md)。
+
+阶段性成果汇报材料见[发布式讲述稿](tasks/AH3D-ONEWAY-HYBRID-20261105-stage-briefing.md)及[七页图表册](output2/ray_wave_oneway/briefing_20261109/stage_briefing_figures.pdf)。三背景按列对照，图中同时展示绝对 Ne、完整反射路径和相对密度扰动，采用离散彩虹色标与 50% 透明度。传播参数和相干接收响应分别排成表格，并提供[可编辑参数表](output2/ray_wave_oneway/briefing_20261109/parameter_tables.md)。图、表、数据及 PDF 图表册可通过 `python -B viz/plot_oneway_stage_briefing.py` 从既有结果重新生成。
+
+S4v 已完成原 8 MHz、5% TID 固定收发四组重算。局部波动窗采用左右实际介质端口、背景半段共基转换及细纵向分层，源面采用同一物理 E/H 的 31 点求积和 41 点对照。平滑／5% TID 差分有限组合估计为 0.120241%／3.96168%，六项接收复幅满足原定判据，受控单频单 O 固定 RX 产品获独立 ACCEPT。5% 差分绝对估计为 6.88252e-7，原低功率门限为 5e-6。转折附近束矩阵结构收敛与极弱反向功率的相对收敛继续记录。S4u 的 1% 独立 ACCEPT 和第一档阶段汇报成果保留。[S4v 方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4v-plan.md) [实施报告与汇报图](tasks/AH3D-ONEWAY-HYBRID-20261105-S4v-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4v-review.md)
+
+```powershell
+python -B -m ray_wave_oneway --case ecef-ah-ground-tid05-corrected
+python -B tests/_verify_oneway_ecef_matched_s4v.py
+python -B tests/_verify_oneway_ecef_tid_s4u.py
+python -B tests/_verify_oneway_ecef_wideband_boundaries_s4s.py
+python -B viz/plot_oneway_tid_s4v.py
+```
+
+主结果、三组 PNG/PDF 图和真实 CLI／回归日志位于 `output2/ray_wave_oneway/s4/s4v_tid05/`。S4u 的 1% 结果保存在 `output2/ray_wave_oneway/s4/s4u_tid/`。总体计划已更新为 v1.42，下一主线为 S5 的代表场景整合、正常入口与适用域验收。
+
+当前 S4t 已完成固定源、固定 RX 和参数化漂移密度扰动的 H(f,t)、联合时延—Doppler 与相干 P-D，v1.1 的正式 Hann 频窗范围独立 ACCEPT。首例采用 60 m/s 横向冻结漂移、40 s 观测、每慢时三真实锚点校准，形成 32×32 主格及 64×32 频率参考。差分联合 L2 有限采样估计为 4.0221%／3.4156%，矩形频窗的远旁瓣保留未收敛诊断。[S4t 方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4t-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4t-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4t-review.md)
+
+结果位于 `output2/ray_wave_oneway/s4/s4t_delay_doppler/`。正式频窗为 Hann，慢时提供矩形与 Hann，保留原始三路复响应及矩形频窗诊断。时延格距为 62.5 us，Hann 理想主瓣全宽为 250 us；Doppler 格距为 0.025 Hz。格功率保留 1 W 参考源和实际窗增益。当前近轴单 O、静止 Chapman 背景及有限采样估计的范围随合同保存。
+
+```powershell
+python -B -m ray_wave_oneway --case ecef-ah-ground-delay-doppler
+python -B tests/_verify_oneway_ecef_delay_doppler_s4t.py
+python -B tests/_probe_oneway_ecef_dynamic_convergence_s4t.py
+python -B tests/_probe_oneway_ecef_dynamic_budget_s4t.py
+```
+
 本分支 `codex/ah-oneway-reflection-scattering` 用于独立单程反射／散射混合路线。新实现位于 `ray_wave_oneway/`，物理参数、L2 积分和空间差分配置由该包独立管理，通过适配器复用既有 AH 动力学与色散内核。
 
 | 项目 | 原 AH 路线 | 单程反射＋散射路线 |
@@ -11,25 +157,226 @@
 
 ## 单程路线运行
 
+S4h 提供静态快照下的真实宽带复频响和功率—时延。背景反射后台为分层 Maxwell，短接收下段为平面 WKB，实际 AH 混合锚点单独比较。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -B -m ray_wave_oneway --case wideband-delay
+python -B tests/_verify_oneway_wideband_delay_s4h.py
+python -B tests/_verify_oneway_stratified_transport_s4h.py
+```
+
+结果位于 `output2/ray_wave_oneway/s4/wideband_delay/`。256 个真实频率支持同一 80 kHz 带内的 128／256 粗细格，时延 bin 为 12.5 µs，理想 Hann 零点间主瓣约 50 µs。保存实际脉冲、反馈分项、周期折回及功率归一。S4h 已独立 ACCEPT。[细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4h-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4h-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4h-review.md)
+
+S4g 在同一非线性背景下直接重算移动不规则体的局部波窗，输出完整 O/X Jones、固定相干源功率以及总场／散射增量多普勒谱。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -B -m ray_wave_oneway --case moving-irregularity
+python -B tests/_verify_oneway_doppler_s4g.py
+python -B tests/_verify_oneway_moving_irregularity_s4g.py
+```
+
+结果位于 `output2/ray_wave_oneway/s4/slow_time_doppler/`。受控周期冻结漂移采用 100／60 m/s、40 s 观测，频谱间隔为 0.025 Hz，保留 5×5／7×7、静态、零扰动、反向速度及半时间步对照。S4g 已独立 ACCEPT。[S4g 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4g-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4g-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4g-review.md)
+
+S4f 非线性背景案例由现有 Chapman Provider 提供同一平面纵剖面，贯通 AH、Maxwell、真实窗口两端及 RX 端口。
+
+```powershell
+python -B -m ray_wave_oneway --case nonlinear-background
+python -B tests/_verify_oneway_background_profile_s4f.py
+python -B tests/_verify_oneway_nonlinear_background_s4f.py
+```
+
+正式三频 3×3 与中心 5×5 结果位于 `output2/ray_wave_oneway/s4/nonlinear_background/`，包含局部相位时延、端口功率及窗口冻结／分层对照。S4f 已获独立 ACCEPT。[S4f 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4f-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4f-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4f-review.md)
+
+S4e 两横向磁化反射—散射通过以下入口运行，输出真实 AH 外段、局部矢量转折、二维散射及固定 RX 的 2×2 Jones 复响应。
+
+```powershell
+python -B -m ray_wave_oneway --case two-transverse-reflection
+python -B tests/_verify_oneway_layered_reflection_s4e.py
+python -B tests/_verify_oneway_two_transverse_s4e.py
+```
+
+正式案例采用三频 3×3 与中心 5×5，结果位于 `output2/ray_wave_oneway/s4/two_transverse_reflection/`。S4e 已获独立 ACCEPT，细案与总体计划分别保存。[S4e 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4e-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4e-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4e-review.md)
+
+S4d 磁化分层 O/X 反射—散射案例通过以下入口运行，分别生成 O/X 五频 5×5 与中心 7×7 产品。输出位于 `output2/ray_wave_oneway/s4/magnetized_reflection/{O,X}/`。
+
+```powershell
+python -B -m ray_wave_oneway --case magnetic-reflection
+python -B tests/_verify_oneway_magnetic_reference_s4d.py
+python -B tests/_verify_oneway_magnetic_reflection_s4d.py
+```
+
+X 分支在实际 AH 反射相位上加入偏振修正，使用独立 Maxwell 参考检验后接入既有完整窗口反馈与固定 RX。该阶段已获独立 ACCEPT，详见 [S4d 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4d-plan.md)、[实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4d-report.md) 与 [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4d-review.md)。
+
 在仓库根目录、配置好原项目 Python 依赖后执行。
 
 ```powershell
-python -B -m ray_wave_oneway
-python -B tests/_verify_oneway_observables_s4.py
+python -B -m ray_wave_oneway --case reflection
+python -B tests/_verify_oneway_reflection_s4c.py
 python -B tests/_verify_oneway_ah_adapter.py
 python -B tests/_verify_oneway_route_isolation.py
 ```
 
-正常入口生成受控磁化背景中 13 个频点、9 个慢时间切片的散射复响应及功率－时延／频移产品，结果位于 `output2/ray_wave_oneway/s4/observables/`。观测验证器读取上述入口生成的结果。
+反射入口生成五个频点及 7×7 对照的 AH 反射—Maxwell 散射—固定 RX 复响应，结果位于 `output2/ray_wave_oneway/s4/reflection/`。反射验证器读取该入口生成的产物并重放验证。
+
+既有 S4a 受控磁化散射案例通过无参数入口运行，生成 13 个频点和 9 个慢时间切片，结果位于 `output2/ray_wave_oneway/s4/observables/`。
+
+```powershell
+python -B -m ray_wave_oneway
+python -B tests/_verify_oneway_observables_s4.py
+```
 
 ## 当前研究进度
 
-S1/S2/S3 及 S4a/S4b 已在各自受控范围获得独立 ACCEPT。S4a 覆盖均匀磁化外段、二维周期散射层和观测产品。S4b 覆盖非均匀 AH 射线几何、接收平面、群时延和作用量。后续 S4c 接续非均匀反射背景中的振幅、偏振、反射相位与固定 RX 复场输运，并处理长程时延歧义。
+S1/S2/S3 和 S4 各受控阶段按各自范围验收。S4t v1.1 已在固定地面源、球地心 AH 反射与固定 RX 链路上形成实际移动体的联合时延—Doppler，正式 Hann 频窗产品独立 ACCEPT，矩形频窗保留旁瓣失配诊断。下一主线为共享 NeProvider 的横向非均匀 TID 代表场景，先以单频固定收发检验复场接续、三响应和接收方向。[总体计划与参考文献](tasks/AH3D-ONEWAY-HYBRID-20261105-plan.md) [S4t 报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4t-report.md)
 
 - [总体计划](tasks/AH3D-ONEWAY-HYBRID-20261105-plan.md)
 - [S4 细化方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4-plan.md)
 - [S4 实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4-report.md)
 - [S4 独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4-review.md)
+- [S4c 反射复场细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4c-plan.md)
+- [S4c 实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4c-report.md)
+- [S4c 独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4c-review.md)
+
+### S4q 同源有限场反射散射入口
+
+从 `code/` 执行，使用项目 Python 环境。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='2'
+$env:OMP_NUM_THREADS='2'
+python -B -m ray_wave_oneway --case ground-localized-full-b
+python -B tests/_verify_oneway_ground_localized_s4q.py
+```
+
+同一个 8 km 半径、总功率 1 W Gaussian 源与固定地面 RX，经实际照射位置的二维局域 Ne 包络、全波散射和反射反馈，得到背景、总场和差分复响应。背景／总场模板功率约为 0.153947／0.152684 W，保留相干交叉项。150→180 km 的差分变化约为 0.1796%，主网格谱细化约为 0.0123%。正常热路径约 210.77 s，37 项专项及相邻回归通过，独立审查 ACCEPT。
+
+缺失时包内自动生成 S4p Gaussian、180 km 域和 150 km 分辨率参考，已有一致产物则复用。完整清空产物后的冷启动尚未整批实测，调度分支已检查。早期参考的输入合同按事后重建记录，新运行保存完整合同。
+
+150 km 数组为周期空间表示，收敛结论绑定本次指定 RX。球地心 AH 复场及完整链路宽带／P-D 继续接续。[S4q 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4q-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4q-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4q-review.md)
+
+### S4p 完整 B 地面接续入口
+
+从 `code/` 执行。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -B -m ray_wave_oneway --case ground-periodic-full-b
+python -B -m ray_wave_oneway --case ground-gaussian-full-b
+python -B tests/_verify_oneway_full_field_reflection_s4p.py
+python -B tests/_verify_oneway_ground_periodic_s4p.py
+python -B tests/_verify_oneway_ground_gaussian_s4p.py
+```
+
+两个正常入口均已运行成功。完整 B 反射、周期地面、Gaussian 背景专项分别为 13／13、18／18、14／14 通过，原 Bv-only 回归 24／24 通过。周期胞总响应为 H_total≈−0.149895+0.815124i，3×3→5×5 散射差分约 1.663%。完整 Gaussian 背景为 H_bg≈0.380477+0.078840i，60→90 km 域差约 2.392%，三项分别获受控范围独立 ACCEPT。
+
+本阶段地面复通道采用受控平面分层介质，实际球地心 AH 几何另行保存。Gaussian 响应由电离层反射 E/H 的有限模板积分与非周期界面直返复幅组成；完整非周期总场数组及同源有限场散射继续接续。260 m 周期胞与 8 km 完整源分别采用各自的源和 RX 合同。[S4p 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4p-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4p-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4p-review.md)
+
+### S4i 宽带 AH 混合入口
+
+从 `code/` 执行。
+
+```powershell
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B -m ray_wave_oneway --case wideband-ah
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B tests/_verify_oneway_wideband_ah_s4i.py
+```
+
+结果目录为 `output2/ray_wave_oneway/s4/wideband_ah/`。全频采用分层 AH 作用量及完整偏振输运，局部 Maxwell 计算转折，11 个实际 ECEF AH 射线锚点负责独立对照，接收下段采用 `planar_wkb`。正式验收 29/29、回放 18/18、上段专项 13/13、S4h 回归 20/20。全频反射块最大差 1.546e-3、复脉冲 L2 最大差 5.701e-4，Hann 首反馈总功率相对全波差约 8.2%，用于弱回波强度比较时继续做针对性收敛。[S4i 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4i-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4i-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4i-review.md)
+
+### S4j 联合时延—Doppler 入口
+
+前置为 S4h `wideband-delay` 与 S4i `wideband-ah` 的逐频资产。从 `code/` 按以下顺序运行首次联合计算。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B -u -m ray_wave_oneway --case joint-delay-doppler
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B -u -m ray_wave_oneway --case joint-delay-doppler-grid7
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B -u -m ray_wave_oneway --case joint-delay-doppler
+& 'C:\Users\12238\.conda\envs\pytorch_cpu\python.exe' -B -u tests/_verify_oneway_joint_delay_doppler_s4j.py
+```
+
+首次主入口生成 256 频×40 实际慢时的主数据。7 格参考未齐时返回 `PENDING_REFERENCE`、退出码 1，并提示下一条参考命令；参考完成后重跑主入口汇总正式验收。当前工作区已具备完整参考，可直接执行主入口与回放。
+
+结果位于 `output2/ray_wave_oneway/s4/joint_delay_doppler/`。主入口 28/28、主回放 16/16、参考入口 9/9、参考回放 19/19，独立审查 ACCEPT。5→7 的 128 共同频四窗峰功率相对差最大 0.00408%，源归一 Jones 差最大 1.11516e-6。40 个实际状态按 10 s 周期构造 160 点、40 s 变换窗，Hann 相邻窗瓣按窗口响应解释。初始 3→5 弱峰 45.39% 超限及 S4i 的 8.2% 全波差异继续保留。[S4j 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4j-plan.md) [报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4j-report.md) [审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4j-review.md)
+
+### S4k 参数化三维背景入射入口
+
+在 `code/` 运行。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -m ray_wave_oneway --case parameterized-incident
+python tests/_verify_oneway_parameterized_incident_s4k.py
+```
+
+输出位于 `output2/ray_wave_oneway/s4/parameterized_incident/`。本入口追踪球地心参数化背景中的实际 O/X 上行射线，以群速度定义局部窗口法向，保留实际切向波矢，并计算共同功率归一端口上的真实背景／总 Ne 全波矩阵及差分复场。参数独立记录于 `ray_wave_oneway/parameterized_incident_config.py`。正式尺度、原始短尺度失败和弱边带精度按细案与产物分别记录。[S4k 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4k-plan.md)
+
+S4k 在实际入射接口和主要共同通道范围获得独立 ACCEPT。正常入口 31/31、回放 55/55。完整角谱复向量误差仍约 6%，入射端口归一功率、差分场功率及相干交叉项分别保存。[实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4k-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4k-review.md)
+
+### S4o 有限源 AH 入射与共同窗口接续入口
+
+```powershell
+python -B -m ray_wave_oneway --case source-incident
+python tests/_verify_oneway_source_receiver_s4o.py
+python tests/_verify_oneway_uniform_gaussian_s4o.py
+python tests/_verify_oneway_inbound_controls_s4o.py
+```
+
+默认沿用 10 MHz、85°、1 W 和 5 km 半径 Gaussian 源。在中心 up 坐标 200 km 的真实倾斜面重新求值源 E/H，经约 30.122 km 的 O/X 九点 AH 输运，在同一 500×600 m² 物理窗口相干组合并重新计算局部全波反馈，复用已接受的 162 束九点出射输运到固定有限模板。入口复用此前 S4l／S4m 数据，输出保存于 `output2/ray_wave_oneway/s4/s4o/`。
+
+主 CLI 退出 0，主链回放 36／36 通过，独立审查 ACCEPT。窗口实际截获约 7.576 mW，有限 Gaussian 窗口点复 E/H 误差约 1.1473%，固定模板 H_total 最大相对差约 0.006138%。同源全波对照覆盖共同窗口及其后出射链，实际背景入射另以有限束、细化、边缘与局部方程核验。完整反射下行和地面 RX 为下一主线。[细化方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4o-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4o-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4o-review.md)
+
+### S4n 地面矢量源与匹配面入口
+
+```powershell
+python -B -m ray_wave_oneway --case ground-source
+python tests/_verify_oneway_ground_source_s4n.py
+```
+
+输出位于 `output2/ray_wave_oneway/s4/ground_source/`。默认受控例采用 10 MHz、85° 仰角、5 km 半径的 TE 矢量 Gaussian 角谱和 40 km／256×256 计算胞。地面等效切平面的向上 Poynting 通量归一为 1 W，在 195／200 km 公共 ECEF 匹配面保存物理复 E/H、相位参考、波前 Hessian、当地四态端口基底及系数。
+
+正常 CLI 与专项验证均退出 0，71／71 检查通过，独立只读回放和补充核验后获首段 ACCEPT。完整计算胞功率约 1 W，200 km 的 ±10 km 有限区域截获约 0.999823 W。匹配面至共同散射窗口的 AH 入射已由 S4o 完成。[细化方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4n-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4n-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4n-review.md)
+
+### S4m 三维 AH 射线束复场输运入口
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -B -m ray_wave_oneway --case parameterized-transport
+python -B -m ray_wave_oneway --case parameterized-transport-1km-reference
+python -B -m ray_wave_oneway --case parameterized-transport-1km
+python tests/_verify_oneway_ray_bundle_s4m.py
+python tests/_verify_oneway_parameterized_transport_s4m.py O
+python tests/_verify_oneway_parameterized_transport_s4m.py X
+python tests/_verify_oneway_parameterized_transport_s4m.py O long
+```
+
+300 m 输出位于 `output2/ray_wave_oneway/s4/parameterized_transport/`，1 km 位于其 `long_1km/`。每个入射分支有 162 束，每束九条实际空间射线，恢复物理束面积、波前混合项和完整偏振输运，再计算固定有限 E/H 模板的总场及散射增量复响应。精确内部场驱动对照与自主前向近似链路分别保存。
+
+300 m／1 km 的 O/X 均已获限定范围独立 ACCEPT。默认 300 m 命令覆盖 O/X，默认 1 km 命令覆盖 O。单支选择使用 `--branch O` 或 `--branch X`，独立保存分支汇总。1 km X 的完整结果保存在独立分支汇总。当前案例采用无碰撞、分离模态、非焦散背景及 1 W 参考照明，实际 TX→RX 功率和一般三维完整反射／P-D 继续接续。[细化方案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4m-plan.md) [实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4m-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4m-review.md)
+
+### S4l 参数化三维局部接收入口
+
+本入口依赖匹配的 S4k 入射产物。在 `code/` 首次运行以下流程，已有匹配入射时可从第二条命令开始。
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -m ray_wave_oneway --case parameterized-incident
+python -m ray_wave_oneway --case parameterized-receiver
+python tests/_verify_oneway_galerkin_s4l.py
+python tests/_verify_oneway_parameterized_receiver_s4l.py
+```
+
+输出位于 `output2/ray_wave_oneway/s4/parameterized_receiver/`。新求解器独立控制波模数与材料积分采样，60 m 局域扰动窗口和 300 m 实际背景外延采用完整双向 Maxwell 级联。固定有限 E/H 接收模板给出 `H_bg`、`H_total`、`DeltaH` 与相干功率，AH 出射路径在同一面给出真实交点、作用量、群时延及波矢／群速度传播方向角。参考照明为 300000 m² 上 1 W，大小胞保持相同功率密度及同一物理接收模板。[S4l 细案](tasks/AH3D-ONEWAY-HYBRID-20261105-S4l-plan.md)
+
+S4l 已获限定范围独立 ACCEPT。O/X 各 12 档实际数据，88/88 接收响应比较和 12/12 物理控制通过。数据由首轮正常 CLI、四份追加物理解算和 refinement CLI 汇总形成，当前默认每支路完整 12 档命令尚未从零整批重跑。[实施报告](tasks/AH3D-ONEWAY-HYBRID-20261105-S4l-report.md) [独立审查](tasks/AH3D-ONEWAY-HYBRID-20261105-S4l-review.md)
 
 ## 既有模型详细使用手册
 
@@ -43,7 +390,7 @@ S1/S2/S3 及 S4a/S4b 已在各自受控范围获得独立 ACCEPT。S4a 覆盖均
 
 ## AH3D 生产与研究精度：L2（2026-11-03）
 
-直接 ECEF 模型、正式 fan 和 P2P 求解统一默认 `L2`：`rtol=1e-10`、位置绝对容差 `1e-8 km`、无量纲波法线容差 `atol_p=1e-12`、初始步长 `0.002 km` 和最大步长 `0.5 km`。积分状态保存物理波矢 `k`，所以实际消费 `atol_k=k0*atol_p`，按本次频率计算；实际设置随轨迹元数据保存。普通模式空间差分名义基准为 `0.03125 km`，存在更细结构时可按结构尺度进一步缩小。原投影、事件、物理场和 SI 系数不因精度迁移改变。
+直接 ECEF 模型、正式 fan 和 P2P 求解统一默认 `L2`，`rtol=1e-10`，位置绝对容差 `1e-8 km`，无量纲波法线容差 `atol_p=1e-12`，初始步长 `0.002 km`，最大步长 `0.5 km`。积分状态保存物理波矢 `k`，实际消费 `atol_k=k0*atol_p`，按本次频率计算，实际设置随轨迹元数据保存。`0.015625 km` 是正式生产和科研的空间差分默认基步及正式配置上限，细结构可使用更小基步。单程反射与散射模块共用这套设置。`0.03125 km` 可通过底层显式参数复现名义档对照。
 
 正式 API 和 `main2.py` 的 P2P 档位只接受 L2；同档的最终结果复用 L2 收敛轨迹，若有回算则仍使用 L2。旧 `smoke`、`research`、`reference` 和自定义配置只保留为底层显式诊断或历史复核用途。高精度通常增加射线积分时间，正式全场景、P2P 完整性及一般三维物理资格仍须分别验证；不能把短程回归或旧版本结果当成这些验收。历史数据及其绑定的旧源版本保留在任务快照中，活动代码更新后旧清单的活动路径哈希会按预期变化。
 
@@ -118,7 +465,7 @@ conda run -n pytorch_cpu python tests/_run_production_checks.py --help
 
 P3-0-0 实施与验收见 [清理报告](word/a4_c1m_p3_0_0_cleanup_report_20261009.txt)。此阶段不改变色散、空间差分或物理求解参数。
 
-**依赖**：`numpy scipy matplotlib iri2016 ppigrf`。Windows 控制台诊断使用 ASCII；文档采用 UTF-8。
+**依赖**：`numpy scipy matplotlib iri2016 ppigrf pyproj`。WGS84 站点和复合场链路切片使用 `pyproj` 椭球测地线。Windows 控制台诊断使用 ASCII；文档采用 UTF-8。
 
 ---
 

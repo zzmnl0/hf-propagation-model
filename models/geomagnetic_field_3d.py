@@ -115,6 +115,7 @@ class IGRFGridGeomagneticField3D:
     def from_ppigrf(cls, latitude_deg, longitude_deg, height_km,
                     *, epoch: datetime, interpolation: str = "linear"):
         import ppigrf
+        from ppigrf.ppigrf import shc_fn_igrf14
 
         lat = np.asarray(latitude_deg, dtype=float)
         lon = np.asarray(longitude_deg, dtype=float)
@@ -122,7 +123,7 @@ class IGRFGridGeomagneticField3D:
         lat_grid, lon_grid, height_grid = np.meshgrid(
             lat, lon, height, indexing="ij")
         east_nT, north_nT, up_nT = ppigrf.igrf(
-            lon_grid.ravel(), lat_grid.ravel(), height_grid.ravel(), epoch)
+            lon_grid.ravel(), lat_grid.ravel(), height_grid.ravel(), epoch, coeff_fn=shc_fn_igrf14)
         east_nT = np.asarray(east_nT).reshape(-1)
         north_nT = np.asarray(north_nT).reshape(-1)
         up_nT = np.asarray(up_nT).reshape(-1)

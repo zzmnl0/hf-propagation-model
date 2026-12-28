@@ -1,0 +1,296 @@
+{
+  "assumptions": "Paired full-potential forward PE. Local O-mode polarization. Source (epsilon_B-epsilon_A)E_B radiates into lossless frozen A medium.",
+  "paired_pe_source": "D:\\code11\\IRI01\\IRI03\\TID\\code\\output2\\ray_wave_oneway\\mhz10_v1\\production\\bubble\\pe_uniform\\expanded.npz",
+  "frequency_hz": 10000000.0,
+  "ne_reference_m3": 52574666716.13245,
+  "B_reference_ecef_T": [
+    5.814089730324618e-06,
+    -1.6224533976305374e-06,
+    2.779496113409272e-05
+  ],
+  "reference_s_km": 601.3273472263983,
+  "reference_ecef_km": [
+    6583.929227485717,
+    0.512728610053337,
+    563.2821952881875
+  ],
+  "incident_center_W_m2": 7.431924287066441e-08,
+  "min_volume_jacobian": 0.9244934800057492,
+  "source_range_km": [
+    190.0,
+    1125.0
+  ],
+  "taper_used_km": 35.0,
+  "fitted_material_factors_by_degree": {
+    "3": {
+      "factor_gaussian_rms": 0.0006672662089613192,
+      "factor_actual_rms": 0.0003501849993673892,
+      "factor_gaussian_l1": 9.634114474518683e-05,
+      "factor_actual_l1": 9.867852896488351e-05
+    },
+    "5": {
+      "factor_gaussian_rms": 0.0006050647693425256,
+      "factor_actual_rms": 0.0002441942441042247,
+      "factor_gaussian_l1": 4.405009114613278e-05,
+      "factor_actual_l1": 4.3860809143988117e-05
+    }
+  },
+  "transverse_modes": {
+    "map_total_degree": 24,
+    "full_total_degree": 67,
+    "initial_peak_search_degree": 12,
+    "tail_rms": 1.6703551513655937e-05,
+    "test_direction_count": 31,
+    "difference_W_sr_at_peak": [
+      0.040795107266603736,
+      4.3253820020312545e-11
+    ],
+    "max_ring_modal_difference_dB": 4.9297930992303966e-05,
+    "max_ring_modal_difference_by_mode_dB": [
+      4.9297932725180755e-05,
+      0.0027932268308905
+    ],
+    "checked_antipodal_W_sr": [
+      1.2035447708108843e-15,
+      2.034415618644126e-24
+    ]
+  },
+  "peak_W_sr": 21208.97197133164,
+  "peak_mode_W_sr": [
+    21208.971910452176,
+    6.087946596174961e-05
+  ],
+  "peak_equivalent_m2": 3586147972539.5728,
+  "peak_direction_ECEF": [
+    0.3706989342189765,
+    0.002084193758092456,
+    0.9287507503659385
+  ],
+  "peak_direction_UVS": [
+    0.0010668831617830694,
+    -0.0004713009510043725,
+    0.9999993198176349
+  ],
+  "peak_geographic_azimuth_elevation_deg": [
+    0.1317943147218267,
+    26.680353850144694
+  ],
+  "charts_peak_az_el_deg": [
+    0.0611279207891262,
+    -0.027003556372744902
+  ],
+  "peak_normal_half_power_widths_deg": [
+    0.4369505996518101,
+    0.3732191153713385
+  ],
+  "lobe_candidates": [
+    {
+      "mode": "O",
+      "power_W_sr": 21208.971900398476,
+      "angle_deg": [
+        0.061118033657971735,
+        -0.027006628823429166
+      ],
+      "direction_ecef": [
+        0.37069907005244773,
+        0.002084299765515474,
+        0.9287506959118458
+      ]
+    },
+    {
+      "mode": "X",
+      "power_W_sr": 0.022436441072839795,
+      "angle_deg": [
+        53.048426484795186,
+        -15.095472581323785
+      ],
+      "direction_ecef": [
+        -0.5401854544988989,
+        0.0010783785299421224,
+        0.8415453118207983
+      ]
+    },
+    {
+      "mode": "X",
+      "power_W_sr": 0.022436441105548523,
+      "angle_deg": [
+        53.0484186530724,
+        -15.095470932638706
+      ],
+      "direction_ecef": [
+        -0.540185340851878,
+        0.0010783758875241589,
+        0.8415453847738609
+      ]
+    }
+  ],
+  "relative_ring_cut_peak_dB": [
+    1.2153493066828602,
+    2.773268231940037,
+    7.90728569529287
+  ],
+  "relative_ring_cut_axis_dB": [
+    3.4439573423060637,
+    5.7837294083030315,
+    11.961541339748194
+  ],
+  "scanned_strong_directions": 174,
+  "largest_intensity_change_dB_over_minus40dB_directions": {
+    "panels_500m": 5.307053425720123e-05,
+    "panels_250m": 2.9132687557396266e-06,
+    "material_factor_degree_three": 0.0008077197758755243,
+    "wide_endpoint_fade": 9.672522456906414e-06
+  },
+  "numerical_rear_samples": 20,
+  "rear_sample_peak_dB_125m": -190.34266791990393,
+  "rear_sample_power_triangle_upper_dB": -158.98261247809762,
+  "rear_sample_peak_dB_250m": -192.46256972928322,
+  "rear_sample_peak_dB_500m": -191.63466594860236,
+  "rear_sample_peak_dB_wide_taper": -192.4624467649626,
+  "antipodal_axis_W_sr": [
+    [
+      1.959985352998353e-15,
+      1.3250188069217423e-24
+    ],
+    [
+      1.959985352998353e-15,
+      1.3250188069217423e-24
+    ]
+  ],
+  "antipodal_phase_rate_range_rad_m": [
+    [
+      [
+        0.319861476640217,
+        0.4146218071067706
+      ],
+      [
+        0.31935731932753697,
+        0.413914653908927
+      ]
+    ],
+    [
+      [
+        0.319861476640217,
+        0.4146218071067706
+      ],
+      [
+        0.31935731932753697,
+        0.413914653908927
+      ]
+    ]
+  ],
+  "angular_sample_counts": {
+    "global_map": 2701,
+    "centered_ring": 361,
+    "zoom_mesh_cells": 3721
+  },
+  "comparison": {
+    "strong_difference_dB": 1.0415435434208168e-05,
+    "rear_sample_peak_dB": -192.4620144988005
+  },
+  "fixed_polarization_comparison": {
+    "strong_difference_dB": 0.023936756090964028,
+    "rear_sample_peak_dB": -192.46084386696555,
+    "source_weighted_rms": 0.011175099515138369
+  },
+  "adiabatic_reconstruction_fallback": {
+    "quadrature_nodes": 33,
+    "max_beam_relative_amplitude": 0.0004624623237624528,
+    "source_l1_fraction": 1.091356020296564e-07
+  },
+  "final_zoom_grid_peak_ratio": 1.0,
+  "rear_sample_integral_upper_dB_125m": -158.98261247809762,
+  "antipodal_integral_upper_dB_125m": -159.57711775166229,
+  "peak_refinement_62m_W_sr": [
+    21208.972082297503,
+    6.0879469573407025e-05
+  ],
+  "refinement_62m_peak_relative_power_difference": 8.102482906835462e-09,
+  "refinement_62m_antipodal_W_sr": [
+    1.9601953938314815e-15,
+    1.326588105525006e-24
+  ],
+  "refinement_62m_antipodal_integral_upper_dB": -159.63314962791918,
+  "refinement_62m_largest_rear_sample_W_sr": [
+    1.9601953938314815e-15,
+    1.3266874829525345e-24
+  ],
+  "refinement_62m_antipodal_phase_rate_rad_m": [
+    [
+      0.319829737437889,
+      0.414621808713302
+    ],
+    [
+      0.31932571314880626,
+      0.41391465394292026
+    ]
+  ],
+  "refinement_62m_antipodal_nonstationary": true,
+  "peak_local_map_capture_W_by_mode": [
+    1.202528358278001,
+    2.5369568405397466e-08
+  ],
+  "peak_local_map_u_v_bounds_deg": [
+    [
+      -0.917601634465189,
+      0.917601634465189
+    ],
+    [
+      -0.7837756793786271,
+      0.7837756793786271
+    ]
+  ],
+  "peak_local_map_area_sr": 0.0008762510749013846,
+  "peak_normal_half_power_width_fine_bracket": [
+    true,
+    true
+  ],
+  "refined_ring_extrema_at_0p2_0p3_0p5_deg": {
+    "reference_s": [
+      {
+        "peak_phi_deg": 338.15098292984544,
+        "peak_dBsm": 124.46886442269191,
+        "lowest_phi_deg": 106.46167552200313,
+        "lowest_dBsm": 121.02482994330725,
+        "peak_valley_dB": 3.444034479384655
+      },
+      {
+        "peak_phi_deg": 338.8294492633113,
+        "peak_dBsm": 122.21750602286963,
+        "lowest_phi_deg": 94.71049629348735,
+        "lowest_dBsm": 116.43367802055624,
+        "peak_valley_dB": 5.783828002313385
+      },
+      {
+        "peak_phi_deg": 339.5347493548647,
+        "peak_dBsm": 113.86750392867789,
+        "lowest_phi_deg": 85.27808088588299,
+        "lowest_dBsm": 101.9052072958079,
+        "peak_valley_dB": 11.962296632869993
+      }
+    ],
+    "peak": [
+      {
+        "peak_phi_deg": 161.25539995104643,
+        "peak_dBsm": 123.18209481981718,
+        "lowest_phi_deg": 71.18023207404552,
+        "lowest_dBsm": 121.96670938779738,
+        "peak_valley_dB": 1.2153854320198008
+      },
+      {
+        "peak_phi_deg": 161.24742587100357,
+        "peak_dBsm": 120.26555947809813,
+        "lowest_phi_deg": 71.13763657740124,
+        "lowest_dBsm": 117.49222331239537,
+        "peak_valley_dB": 2.7733361657027586
+      },
+      {
+        "peak_phi_deg": 161.2340866288526,
+        "peak_dBsm": 111.08020456186964,
+        "lowest_phi_deg": 71.05203582612747,
+        "lowest_dBsm": 103.1727776258211,
+        "peak_valley_dB": 7.907426936048537
+      }
+    ]
+  }
+}

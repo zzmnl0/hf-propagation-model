@@ -81,7 +81,20 @@ def route_checks(ne):
     direct = model(ne)
     factory = unified._ah_model(req, 'O')
     assert direct.integration_profile == factory.integration_profile == 'L2'
-    assert direct.spatial_fd_base_km == factory.spatial_fd_base_km == 0.03125
+    assert direct.spatial_fd_base_km == factory.spatial_fd_base_km == 0.015625
+    with patch.dict(cfg.UPDATE2, {'AH3D_SPATIAL_FD_BASE_KM': cfg.AH3D_L2_SPATIAL_FD_BASE_KM}):
+        rejected(lambda: unified._ah_model(req, 'O'))
+        rejected(lambda: model(ne))
+        diagnostic = ah.RefractiveIndexAH3DECEF(ne, earth_radius_km=6371., freq_MHz=12., wave_mode='O',
+                                               spatial_fd_base_km=cfg.AH3D_L2_SPATIAL_FD_BASE_KM)
+        assert diagnostic.spatial_fd_base_km == 0.03125
+    with patch.dict(cfg.UPDATE2, {'AH3D_SPATIAL_FD_BASE_KM': .0078125}):
+        assert unified._ah_model(req, 'O').spatial_fd_base_km == .0078125
+    with patch.dict(cfg.UPDATE2['PHARLAP_RADIAL_B0'], {'enable': True}):
+        rejected(lambda: unified.run_unified_pipeline(req))
+    from ray_wave_oneway.config import ONEWAY_AH_FD_SETTINGS, ONEWAY_L2_SETTINGS
+    assert ONEWAY_AH_FD_SETTINGS['spatial_fd_base_km'] == 0.015625
+    assert ONEWAY_L2_SETTINGS == cfg.AH3D_L2_SETTINGS
     assert direct.plasma_coefficient == factory.plasma_coefficient == cfg.AH3D_PLASMA_COEFFICIENT_SI
     meta = ne.get_metadata()
     with patch.object(ne, 'get_metadata', return_value={**meta, 'components': [
@@ -105,6 +118,7 @@ def route_checks(ne):
     landing = np.array([-2760., 4780., 3180.])
     def fake_ray(m, **kw):
         calls.append({'leaf': 'fan', 'mode': m.wave_mode, 'profile': kw['profile'],
+                      'spatial_fd_base_km': m.spatial_fd_base_km,
                       'coefficient': m.plasma_coefficient})
         return {'termination_status': 'ground', 'wave_mode': m.wave_mode,
                 'elevation_tx_deg': kw['elevation_deg'], 'bearing_tx_deg': kw['bearing_deg'],
@@ -113,6 +127,7 @@ def route_checks(ne):
     def fake_p2p(m, **kw):
         assert kw['seeds']
         calls.append({'leaf': 'p2p', 'mode': m.wave_mode, 'profile': kw['profile'],
+                      'spatial_fd_base_km': m.spatial_fd_base_km,
                       'coefficient': m.plasma_coefficient})
         return [{'termination_status': 'ground', 'wave_mode': m.wave_mode,
                  'elevation_tx_deg': 35., 'bearing_tx_deg': 0.,
@@ -136,6 +151,7 @@ def route_checks(ne):
             assert len(observed) == 4 and {c['leaf'] for c in observed} == {'fan', 'p2p'}
             assert {c['mode'] for c in observed} == {'O', 'X'}
             assert all(c['profile'] == 'L2' for c in observed)
+            assert all(c['spatial_fd_base_km'] == 0.015625 for c in observed)
             expected = cfg.AH3D_PLASMA_COEFFICIENT_SI if coefficient is None else coefficient
             assert all(c['coefficient'] == expected for c in observed)
             assert len(result.modes) == 2
@@ -186,6 +202,7 @@ def real_short_traces():
         ray = ah.integrate_fixed_path_ah3d_ecef(m, **launch, profile=profile)
         consumed = observed[-1]
         assert ray['termination_status'] == 'fixed_geometric_path_completed'
+        assert ray['spatial_fd_base_km'] == 0.015625
         assert consumed['rtol'] == 1e-10 and consumed['max_step'] == .5
         assert consumed['first_step'] == .002
         np.testing.assert_array_equal(consumed['atol'][:3], np.full(3, 1e-8))

@@ -27,11 +27,10 @@ def build_ray_info_text(link_info: dict,
     pert_info : dict with optional keys 'TID', 'Es', 'Bubble', each a sub-dict
     """
     ne_line = ""
-    if ne_2d is not None and z_km is not None:
-        ne_col = ne_2d.max(axis=0)            # max over x -> (Nz,)
-        iz     = int(np.argmax(ne_col))
-        ne_max = float(ne_col[iz])
-        z_ne   = float(z_km[iz])
+    if ne_2d is not None and z_km is not None and np.any(np.isfinite(ne_2d)):
+        ix, iz = np.unravel_index(np.nanargmax(ne_2d), ne_2d.shape)
+        ne_max = float(ne_2d[ix, iz])
+        z_ne = float(z_km[iz])
         ne_line = "  Ne_max: {:.2e} m^-3 @ {:.0f} km".format(ne_max, z_ne)
 
     dt = link_info.get('IRI_DT', '')
@@ -47,12 +46,11 @@ def build_ray_info_text(link_info: dict,
         "  RX: {:.0f} km   Pt = {:.0f} W".format(
             link_info.get('RX_km', 0.0),
             link_info.get('Pt_W', 0.0)),
-        "IRI Background",
+        link_info.get('background_name', 'IRI Background'),
         "  {}".format(dt),
-        "  Lat: {:.1f}N   Lon: {:.1f}E".format(
-            link_info.get('IRI_LAT', 0.0),
-            link_info.get('IRI_LON', 0.0)),
     ]
+    if 'IRI_LAT' in link_info and 'IRI_LON' in link_info:
+        lines.append("  Lat: {:.1f}N   Lon: {:.1f}E".format(link_info['IRI_LAT'], link_info['IRI_LON']))
     if link_info.get('coordinate_model'):
         lines.extend([
             "Coordinates",

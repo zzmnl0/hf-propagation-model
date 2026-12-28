@@ -1,0 +1,83 @@
+{
+  "environment": "output2\\ray_wave_oneway\\mhz10_v1\\env\\grid_0125.npz",
+  "frequency_MHz": 10.0,
+  "mode": "O",
+  "azimuth_deg": 0.0,
+  "tx_geodetic_deg_km": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "real_collision": true,
+  "max_step_km": 0.015625,
+  "integrator": "native",
+  "candidates": {
+    "15": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 775.2456058313699,
+      "geometric_km": 810.1052467466744,
+      "turning_height_km": 101.21714378730394,
+      "end_ecef_km": [
+        6330.765286364967,
+        0.05107283701399308,
+        773.3124698366244
+      ],
+      "end_lat_deg": 7.010734301870878,
+      "end_lon_deg": 0.00046222816298376285,
+      "end_height_km": -9.094947017729282e-13,
+      "arrival_el_deg": 15.052081581337095,
+      "arrival_az_deg": 180.002547191233,
+      "group_time_ms": 2.7229646944665133,
+      "phase_action_rad": 168440.28765308473,
+      "collisional_absorption_dB": 13.656008148343188,
+      "max_shell_residual": 2.571893809033554e-10,
+      "max_step_km": 0.015625
+    },
+    "20": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1755.514984399428,
+      "geometric_km": 1865.5171134760792,
+      "turning_height_km": 246.85288452159512,
+      "end_ecef_km": [
+        6136.497697888154,
+        4.417509951972069,
+        1733.1371039263356
+      ],
+      "end_lat_deg": 15.872272266281284,
+      "end_lon_deg": 0.041245779750048644,
+      "end_height_km": 9.094947017729282e-13,
+      "arrival_el_deg": 19.477841470177463,
+      "arrival_az_deg": 180.2257937600251,
+      "group_time_ms": 6.458355650291569,
+      "phase_action_rad": 375941.6422297358,
+      "collisional_absorption_dB": 12.349753183853107,
+      "max_shell_residual": 7.920017974782922e-10,
+      "max_step_km": 0.015625
+    },
+    "25": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1217.8933916935491,
+      "geometric_km": 1344.5423390077267,
+      "turning_height_km": 250.79807075481222,
+      "end_ecef_km": [
+        6261.4432776976955,
+        2.4192437230352675,
+        1210.4048565980659
+      ],
+      "end_lat_deg": 11.01288172809285,
+      "end_lon_deg": 0.022137459671584002,
+      "end_height_km": -9.094947017729282e-13,
+      "arrival_el_deg": 24.62550492233874,
+      "arrival_az_deg": 180.18126911641417,
+      "group_time_ms": 4.653188283639598,
+      "phase_action_rad": 271190.6613342153,
+      "collisional_absorption_dB": 8.82001247998084,
+      "max_shell_residual": 1.4094116984608718e-09,
+      "max_step_km": 0.015625
+    }
+  },
+  "selected_deg": 25.0
+}

@@ -148,7 +148,9 @@ def run() -> int:
         radius_rejected = True
 
     unresolved_rejected = False
-    unresolved = _model(_UnresolvedProvider(position[0]), gyro_MHz=0.0)
+    # These controls need probes spanning the prescribed variation and boundary.
+    unresolved = _model(_UnresolvedProvider(position[0]), gyro_MHz=0.0,
+                        spatial_fd_base_km=0.25)
     unresolved_state = launch_state_ah3d_ecef(
         unresolved, tx_lat_deg=30.0, tx_lon_deg=120.0,
         tx_height_km=0.0, elevation_deg=35.0, bearing_deg=37.0)
@@ -158,7 +160,8 @@ def run() -> int:
         unresolved_rejected = True
 
     domain_rejected = False
-    domain_model = _model(_DomainRejectingProvider(position[0]), gyro_MHz=0.0)
+    domain_model = _model(_DomainRejectingProvider(position[0]), gyro_MHz=0.0,
+                          spatial_fd_base_km=0.25)
     domain_state = launch_state_ah3d_ecef(
         domain_model, tx_lat_deg=30.0, tx_lon_deg=120.0,
         tx_height_km=0.0, elevation_deg=35.0, bearing_deg=37.0)

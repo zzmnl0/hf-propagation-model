@@ -85,6 +85,18 @@ def run():
     n_fail += _ok("two-way doubles one-way", abs(two["abs_total_dB"] - 2.0 * one["abs_total_dB"]) < 1e-9)
     n_fail += _ok("AH index model recorded", one["abs_index_model"] == "appleton_hartree_collision")
 
+    uniform = complex_absorption_path_dB(
+        path, cfg.FREQ_MHZ, ne_sampler, {"collision_model": "constant", "nu0_s": 5.0e6},
+        geomag={"fH_MHz": 0.0})
+    f_hz = cfg.FREQ_MHZ * 1e6
+    omega = 2.0 * np.pi * f_hz
+    eps_r = 1.0 - (cfg.K_FP / f_hz)**2 * 1.0e10 / (1.0 + 1j * 5.0e6 / omega)
+    amplitude = abs(np.exp(1j * np.sqrt(eps_r) * (omega / cfg.C_KMS) * 100.0))
+    loss = uniform["abs_total_dB"]
+    n_fail += _ok("uniform medium matches analytic field and power",
+                  np.isclose(10.0**(-loss/20.0), amplitude, rtol=1e-12, atol=0.0)
+                  and np.isclose(10.0**(-loss/10.0), amplitude**2, rtol=1e-12, atol=0.0))
+
     n_c = complex_refractive_index(cfg.FREQ_MHZ, 1.0e10, 5.0e6)
     n_fail += _ok("Y=0 complex index finite", np.isfinite(n_c.real) and np.isfinite(n_c.imag) and n_c.imag >= 0.0)
     n_ah_o = complex_refractive_index_ah(cfg.FREQ_MHZ, 1.0e10, 5.0e6, np.array([1.0, 0.0, 0.2]), wave_mode="O", geomag=cfg.GEOMAG)

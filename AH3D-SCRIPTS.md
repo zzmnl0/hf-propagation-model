@@ -15,9 +15,11 @@
 | [geomagnetic_field_3d.py](./models/geomagnetic_field_3d.py) | 真实 IGRF cubic，保留已修严格样条求解精度。 |
 | [absorption_collision.py](./models/absorption_collision.py) | 消费射线实际等离子体系数的碰撞吸收。 |
 
+第四、五章及新项目的完整轨迹按[实际终态与点数续算入口](./tasks/CH5-V514-CAP-ENTRY/report.md)执行。PHaRLAP 的天顶分板与单体积任意原起射方向分别使用对应入口。AH3D 的科研评分读取实际末态。点缓冲、几何路径预算及积分失败需留作未完成，旧任务按原几何接续或按原件复核。
+
 ## 精度与可用证据
 
-[config.py](./config.py) 统一正式生产及研究入口为 `L2`：`rtol=1e-10`、`atol_r_km=1e-8`、`atol_p=1e-12`、步长 `0.002–0.5 km`，普通空间差分名义基准 `0.03125 km`。积分器按实际频率的 `k0` 将 `atol_p` 换算为物理 `atol_k`。fan、P2P 求解和最终结果都使用 L2；同档收敛轨迹可复用，结果记录是否回算。正式入口拒绝旧低档，`smoke`、`research`、`reference` 等仍供底层显式诊断。细结构可令差分更小；显式径向兼容模式保留其旧配置。
+[config.py](./config.py) 统一正式生产及研究入口为 `L2`，`rtol=1e-10`，`atol_r_km=1e-8`，`atol_p=1e-12`，初始步 `0.002 km`，最大步 `0.5 km`。`0.015625 km` 是空间差分默认基步和正式配置上限，细结构可进一步缩小。`0.03125 km` 和径向兼容粗档通过底层显式诊断复现。积分器按实际频率的 `k0` 将 `atol_p` 换算为物理 `atol_k`。fan、P2P 和单程传播共用科研精度，同档收敛轨迹可复用。
 
 L2 会增加长轨迹和 P2P 的计算量。此次入口迁移只用有界短程验证参数及路由，不自动获得完整场景、一般三维、截止或 P2P 完整性资格。当前回归见 [`_verify_l2_defaults.py`](./tests/_verify_l2_defaults.py)，历史绑定脚本和数据不重跑或覆盖；旧清单绑定的活动源文件可能因已授权迁移发生预期哈希变化。
 

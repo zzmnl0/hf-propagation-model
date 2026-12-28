@@ -1,0 +1,107 @@
+{
+  "background_trajectory": "D:\\code11\\IRI01\\IRI03\\TID\\code\\output2\\ray_wave_oneway\\mhz10_v1\\production\\rays\\case1.npz",
+  "frequency_MHz": 10.0,
+  "elevation_deg": 25.0,
+  "zero_nu": {
+    "settings": "nu_en=nu_ei=0 throughout; Ne and IGRF unchanged",
+    "result": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1217.8936931763167,
+      "geometric_km": 1344.542612804583,
+      "turning_height_km": 250.7980709545527,
+      "end_ecef_km": [
+        6261.443220105417,
+        2.41924484078221,
+        1210.405152527139
+      ],
+      "end_lat_deg": 11.012884453596604,
+      "end_lon_deg": 0.02213747010322366,
+      "end_height_km": 0.0,
+      "arrival_el_deg": 24.62550474529898,
+      "arrival_az_deg": 180.18126905937189,
+      "group_time_ms": 4.653189832480813,
+      "phase_action_rad": 271190.7042769518,
+      "collisional_absorption_dB": 0.0,
+      "max_shell_residual": 1.3127253728484334e-09,
+      "max_step_km": 0.015625
+    },
+    "difference_from_collisional": {
+      "end_to_end_m": 0.3014832272102459,
+      "group_time_ns": 1.548841215871788,
+      "phase_action_rad": 0.04294273647246882,
+      "absorption_dB": -8.82001247998084,
+      "arrival_el_deg": -1.770397624056841e-07,
+      "arrival_az_deg": -5.704228556169255e-08
+    },
+    "discrepancy_m_vs_real_dispersion_off_and_actual_alpha": 0.000409720559726753
+  },
+  "exponential_rate": {
+    "settings": {
+      "collision_model": "d_region_exponential",
+      "nu_ref_s": 5000000.0,
+      "h_ref_km": 80.0,
+      "scale_height_km": 8.0,
+      "h_min_km": 50.0,
+      "h_max_km": 140.0
+    },
+    "expression": "nu=5e6 exp(-(h-80)/8) s^-1 for 50<=h<=140 km, otherwise zero",
+    "fixed_geometry": true,
+    "imaginary_root_sign": "U=1+i nu/omega for e^{-i omega t}; D=q.q-n^2 with q=k/k0",
+    "projection": "A_dB=(20/ln(10)) integral[k0*(-Im D)/(Re(dD/dq).g)] ds, g is unit energy velocity, k0 [rad/km], s [km]",
+    "formula_note": "The real dispersion derivative is recomputed with the specified collision profile along the frozen Ne, B, k and unit energy directions.",
+    "exponential_absorption_dB": 60.94107828079801,
+    "actual_components_reintegrated_dB": 8.82001248012212,
+    "actual_components_production_absorption_dB": 8.82001247998084,
+    "difference_exp_minus_actual_dB": 52.12106580067589,
+    "local_complex_root_check": {
+      "total_absorption_dB": 60.94096573317198,
+      "difference_from_projected_linear_dB": -0.00011254762603130075,
+      "max_D_residual": 4.440892396285637e-16,
+      "max_imaginary_normalized_k": 0.00031783027401423124,
+      "existing_complex_AH_max_n2_error": 1.1102235540206224e-16
+    },
+    "rates_on_ascending_ray_s": [
+      {
+        "height_km": 70.0,
+        "component_model": 7880574.392831329,
+        "exponential_model": 17451714.787309207
+      },
+      {
+        "height_km": 80.0,
+        "component_model": 1479029.5289111263,
+        "exponential_model": 5000000.0
+      },
+      {
+        "height_km": 90.0,
+        "component_model": 245146.86785880403,
+        "exponential_model": 1432523.9843009505
+      },
+      {
+        "height_km": 100.0,
+        "component_model": 46165.58918406725,
+        "exponential_model": 410424.993119494
+      },
+      {
+        "height_km": 110.0,
+        "component_model": 10002.955234685835,
+        "exponential_model": 117588.72928004553
+      },
+      {
+        "height_km": 120.0,
+        "component_model": 3428.3116180950515,
+        "exponential_model": 33689.73499542734
+      },
+      {
+        "height_km": 130.0,
+        "component_model": 1815.812586326328,
+        "exponential_model": 9652.270681138547
+      },
+      {
+        "height_km": 140.0,
+        "component_model": 1158.6177343540128,
+        "exponential_model": 2765.4218507391683
+      }
+    ]
+  }
+}

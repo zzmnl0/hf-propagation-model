@@ -1,0 +1,82 @@
+{
+  "freq_hz": 9999000.0,
+  "section_interval_km": 0.125,
+  "step_km": 0.015625,
+  "ray_offset_scale": 0.5,
+  "cases": {
+    "A": {
+      "direct": {
+        "transfer": [
+          0.1891227979430209,
+          -0.10276404435253439
+        ],
+        "transfer_reference": [
+          0.18911306478021242,
+          -0.10276590217604387
+        ],
+        "power_W": 0.04632788151348636,
+        "relative_power": 7.122768794753931e-05,
+        "phase_rad": 2.9175175827836673e-05,
+        "abs_transfer": 9.908883208949695e-06
+      },
+      "target_model": "Gaussian ray-bundle transport",
+      "tails": {
+        "1050": {
+          "transfer": [
+            0.1891180455912703,
+            -0.10276691024983639
+          ],
+          "transfer_reference": [
+            0.1891227979430209,
+            -0.10276404435253439
+          ],
+          "power_W": 0.04632667301055972,
+          "relative_power": -2.6085866376091005e-05,
+          "phase_rad": -2.2241268287610372e-05,
+          "abs_transfer": 5.54961390612234e-06
+        }
+      },
+      "min_flux_W_m2": 0.00027651846103469237,
+      "max_raw_symplectic_defect": 0.009252162398380857,
+      "max_relative_matrix_correction": 0.004257450906307735,
+      "initial_power_W": 0.9999999999999982
+    },
+    "B": {
+      "direct": {
+        "transfer": [
+          -0.018051472150826753,
+          -0.15484936795527635
+        ],
+        "transfer_reference": [
+          -0.01770259955873577,
+          -0.1551613732334145
+        ],
+        "power_W": 0.02430418240296064,
+        "relative_power": -0.0034545626272350916,
+        "phase_rad": -0.0024502689995193633,
+        "abs_transfer": 0.0004680377966557293
+      },
+      "target_model": "reference chain with a local Maxwell window",
+      "tails": {
+        "1050": {
+          "transfer": [
+            -0.018053030553350512,
+            -0.15484878529426907
+          ],
+          "transfer_reference": [
+            -0.018051472150826753,
+            -0.15484936795527635
+          ],
+          "power_W": 0.02430405821927085,
+          "relative_power": -5.109560475280439e-06,
+          "phase_rad": -1.0361845298322618e-05,
+          "abs_transfer": 1.6637644891809998e-06
+        }
+      },
+      "min_flux_W_m2": 0.0002787817505822835,
+      "max_raw_symplectic_defect": 0.007569464612245794,
+      "max_relative_matrix_correction": 0.003426658360819026,
+      "initial_power_W": 0.9999999999999976
+    }
+  }
+}

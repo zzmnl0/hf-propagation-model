@@ -1,0 +1,186 @@
+{
+  "utc": "2020-06-01T12:00:00Z",
+  "coordinates": "WGS84 geodetic axes, ECEF magnetic vectors",
+  "de_density": "IRI-2016 (IRI-1990 D region flag) plus derived molecular-ion upper E shoulder",
+  "de_upper_mix_km": [
+    118.0,
+    155.0
+  ],
+  "de_fade_km": [
+    220.0,
+    250.0
+  ],
+  "lower_ramp_from_iri_validity_km": 3.0,
+  "first_iri_ne_km": [
+    65.0,
+    65.0
+  ],
+  "fof2_MHz": 9.5,
+  "hmf2_km": 300.0,
+  "f2_scale_km": 30.0,
+  "peak_ne_m3": 1119499454301.3516,
+  "plasma_coefficient_Hz2_m3": 80.61638587963628,
+  "magnetic_model": "IGRF-14",
+  "magnetic_units": "T",
+  "magnetic_range_uT": [
+    23.83888038131958,
+    37.39337010359925
+  ],
+  "direct_igrf_check_llh": [
+    [
+      0.25,
+      0.25,
+      70.75
+    ],
+    [
+      4.25,
+      -0.25,
+      110.25
+    ],
+    [
+      7.25,
+      0.25,
+      230.25
+    ],
+    [
+      11.75,
+      -0.25,
+      115.75
+    ],
+    [
+      20.25,
+      0.75,
+      430.75
+    ]
+  ],
+  "trilinear_igrf_error_nT": [
+    3.8128041493085436,
+    3.5849750424724607,
+    3.1987731421098182,
+    3.346573146184464,
+    2.5648818507120517
+  ],
+  "iri_oarr_fields": [
+    "41 F10.7",
+    "46 81-day F10.7",
+    "51 ap 3-hour",
+    "52 Ap daily"
+  ],
+  "iri_oarr_raw_ranges": {
+    "41": [
+      71.1999969,
+      71.1999969
+    ],
+    "46": [
+      71.0,
+      71.0
+    ],
+    "51": [
+      2.0,
+      2.0
+    ],
+    "52": [
+      5.0,
+      5.0
+    ]
+  },
+  "neutral_model": "NRLMSIS 2.0",
+  "neutral_species": [
+    "N2",
+    "O2",
+    "O",
+    "HE",
+    "H"
+  ],
+  "ion_species": [
+    "O+",
+    "H+",
+    "He+",
+    "O2+",
+    "NO+",
+    "cluster+",
+    "N+"
+  ],
+  "below_ground_msis": "0 km extension for event interpolation, electron density negligible",
+  "unsupported_msis_neutral_species_points_as_zero": 177723,
+  "indices": {
+    "f107_observed_previous_day_sfu": 70.8,
+    "f107_observed_centered_81day_sfu": 69.22098765432098,
+    "ap_history": [
+      5.0,
+      2.0,
+      4.0,
+      2.0,
+      4.0,
+      3.125,
+      14.375
+    ],
+    "ap_mode": "storm-time",
+    "source": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt"
+  },
+  "grid_shape": [
+    49,
+    13,
+    1943
+  ],
+  "files": {
+    "raw_iri": "iri_0125.npz",
+    "forcing_gfz": "gfz_kp_ap_f107.txt",
+    "propagation_grid": "grid_0125.npz",
+    "iri_daily_f107_ap": "iri_apf107_current.dat",
+    "iri_monthly_ig_rz": "iri_ig_rz_current.dat"
+  },
+  "iri_indices_source": "https://irimodel.org/indices/",
+  "iri_driver_altitude_segments_km": [
+    [
+      55.0,
+      170.0,
+      0.125
+    ],
+    [
+      145.0,
+      260.0,
+      0.125
+    ],
+    [
+      260.0,
+      505.0,
+      1.0
+    ]
+  ],
+  "packages": {
+    "iri2016": "1.11.1",
+    "ppigrf": "2.1.0",
+    "pymsis": "0.11.0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.0"
+  },
+  "grid_refinement_validation": {
+    "files": {
+      "raw": "iri_0125.npz",
+      "grid": "grid_0125.npz"
+    },
+    "raw_common_altitude_nodes": 656,
+    "raw_common_electron_density_and_temperatures": "exact",
+    "raw_common_max_ion_difference_over_electron_density": 0.006145650544329741,
+    "raw_shared_join_max_ion_difference_over_electron_density": [
+      0.0,
+      7.4393194455634685e-06
+    ],
+    "grid_common_altitude_nodes": 603,
+    "grid_common_max_absolute_differences": {
+      "ne_m3": 34217700.0,
+      "ne_de_m3": 34217700.0,
+      "nu_en_s": 0.0,
+      "nu_ei_s": 0.04769211931824202,
+      "b_ecef_T": 0.0
+    },
+    "grid_common_max_scaled_differences": {
+      "ne_m3": 0.00016854101988980966,
+      "ne_de_m3": 0.00016854101992778707,
+      "nu_en_s": 0.0,
+      "nu_ei_s": 0.0001617752193348236,
+      "b_ecef_T": 0.0
+    }
+  }
+}

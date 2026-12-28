@@ -18,7 +18,7 @@ from models.ray_tracer_ah_3d_ecef import (
 from utils import enu_basis, enu_basis_wgs84
 
 
-def _same_medium(reference, sample):
+def _same_medium(reference, sample, *, allow_ne_gradient=False):
     same_settings = (
         reference.frequency_hz == sample.frequency_hz
         and reference.time_s == sample.time_s
@@ -28,7 +28,7 @@ def _same_medium(reference, sample):
         and reference.near_cutoff_n2 == sample.near_cutoff_n2
         and reference.collision_s == sample.collision_s
     )
-    density_close = np.isclose(reference.Ne_m3, sample.Ne_m3, rtol=1e-10, atol=1e-6)
+    density_close = allow_ne_gradient or np.isclose(reference.Ne_m3, sample.Ne_m3, rtol=1e-10, atol=1e-6)
     field_scale = max(float(np.linalg.norm(reference.B_ecef_T)), 1e-18)
     field_close = np.linalg.norm(reference.B_ecef_T - sample.B_ecef_T) <= 1e-10 * field_scale
     if not same_settings or not density_close or not field_close:
@@ -36,18 +36,21 @@ def _same_medium(reference, sample):
 
 
 def prepare_windows(model, layer, entrance_ecef_km, basis_suv_ecef,
-                    thickness_m, periods_m, indices, medium_time_s):
+                    thickness_m, periods_m, indices, medium_time_s, *,
+                    carrier_kuv_rad_m=None, allow_ne_gradient=False):
     """Construct S/S0 for the fixed discrete transverse spectrum."""
     basis = np.asarray(basis_suv_ecef, dtype=float)
     entrance = np.asarray(entrance_ecef_km, dtype=float)
     periods = np.asarray(periods_m, dtype=float)
     bins = np.asarray(indices)
+    carrier = np.zeros(2) if carrier_kuv_rad_m is None else np.asarray(carrier_kuv_rad_m, dtype=float)
     if (entrance.shape != (3,) or not np.all(np.isfinite(entrance))
             or periods.shape != (2,) or not np.all(np.isfinite(periods))
             or np.any(periods <= 0) or bins.ndim != 2 or bins.shape[1] != 2
             or len(bins) == 0
             or not np.all(np.isfinite(bins)) or not np.all(bins == np.rint(bins))
-            or len(np.unique(bins, axis=0)) != len(bins)):
+            or len(np.unique(bins, axis=0)) != len(bins)
+            or carrier.shape != (2,) or not np.all(np.isfinite(carrier))):
         raise ValueError("invalid entrance, periods or transverse indices")
     bins = bins.astype(int)
     if not np.isfinite(thickness_m) or thickness_m <= 0:
@@ -63,14 +66,14 @@ def prepare_windows(model, layer, entrance_ecef_km, basis_suv_ecef,
     background = MediumSnapshot.from_ah_model(model, midpoint, medium_time_s)
     if left.collision_s != 0:
         raise ValueError("S2 exterior must be lossless")
-    _same_medium(left, right)
-    _same_medium(left, background)
-    tangent_k = 2 * np.pi * bins / periods
+    _same_medium(left, right, allow_ne_gradient=allow_ne_gradient)
+    _same_medium(left, background, allow_ne_gradient=allow_ne_gradient)
+    tangent_k = carrier + 2 * np.pi * bins / periods
     slabs = [solve_slab(left, layer, right, background, basis, ku, kv, thickness_m)
              for ku, kv in tangent_k]
     return {"basis": basis, "entrance_ecef_km": entrance,
             "exit_ecef_km": exit_position, "periods_m": periods,
-            "indices": bins, "tangent_k_rad_m": tangent_k,
+            "indices": bins, "tangent_k_rad_m": tangent_k, "carrier_kuv_rad_m": carrier.copy(),
             "left_medium": left, "right_medium": right, "slabs": slabs}
 
 
@@ -99,6 +102,7 @@ def make_field_template(window, coefficients, side):
                              for j, port in enumerate(group))
                          for i, group in enumerate(ports)])
     return {"indices": window["indices"].copy(), "periods_m": window["periods_m"].copy(),
+            "carrier_kuv_rad_m": window.get("carrier_kuv_rad_m", np.zeros(2)).copy(),
             "basis": window["basis"].copy(), "electric": electric, "magnetic": magnetic}
 
 
@@ -111,6 +115,8 @@ def project_field_template(window, template, side):
     """Project the fixed physical template to power-normalized current ports."""
     if (not np.array_equal(window["indices"], template["indices"])
             or not np.array_equal(window["periods_m"], template["periods_m"])
+            or not np.array_equal(window.get("carrier_kuv_rad_m", np.zeros(2)),
+                                  template.get("carrier_kuv_rad_m", np.zeros(2)))
             or not np.allclose(window["basis"], template["basis"], rtol=0, atol=1e-12)):
         raise ValueError("template and window spatial bases differ")
     ports = _ports(window, side)

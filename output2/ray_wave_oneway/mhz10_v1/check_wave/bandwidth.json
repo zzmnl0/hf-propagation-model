@@ -1,0 +1,583 @@
+{
+  "source_archive": "output2/ray_wave_oneway/mhz10_v1/wave/fine/volume.npz",
+  "stored_shape_suv3": [
+    241,
+    320,
+    180,
+    3
+  ],
+  "frequency_Hz": 10000000.0,
+  "carrier_rad_m": [
+    5.889953479430819e-05,
+    -3.6805704047831197e-17,
+    0.2056238095581011
+  ],
+  "three_marginal_FFTs": {
+    "u": {
+      "native_spacing_m": 100.0,
+      "native_nyquist_rad_m": 0.031415926535897934,
+      "sampled_rms_bandwidth_rad_m": 0.0006120730374186624,
+      "sampled_power_fraction_above": {
+        "0.25_nyquist": 2.0615980512714343e-13,
+        "0.5_nyquist": 1.8089632942940673e-14,
+        "0.75_nyquist": 4.728378995318567e-16,
+        "0.9_nyquist": 7.95488114678633e-17
+      }
+    },
+    "v": {
+      "native_spacing_m": 100.0,
+      "native_nyquist_rad_m": 0.031415926535897934,
+      "sampled_rms_bandwidth_rad_m": 0.0010024022816078036,
+      "sampled_power_fraction_above": {
+        "0.25_nyquist": 2.679918661190518e-12,
+        "0.5_nyquist": 1.8136783760687049e-13,
+        "0.75_nyquist": 1.485788999871992e-14,
+        "0.9_nyquist": 4.705560672171753e-15
+      }
+    },
+    "s": {
+      "native_spacing_m": 10.0,
+      "native_nyquist_rad_m": 0.3141592653589793,
+      "sampled_rms_bandwidth_rad_m": 0.005003599800081089,
+      "sampled_power_fraction_above": {
+        "0.25_nyquist": 6.858979674368641e-16,
+        "0.5_nyquist": 1.0674181730487181e-17,
+        "0.75_nyquist": 7.306505164926074e-19,
+        "0.9_nyquist": 1.937609988144861e-19
+      }
+    }
+  },
+  "lines": [
+    {
+      "axis": "u",
+      "fixed_coords_uvs_m": [
+        null,
+        0.0,
+        0.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 7.595490043484412e-06,
+      "contrast_deembedding_center_field_error": 8.115189834655682e-14,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.665190392708952e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.664986136333511e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.552224865113367e-08,
+            "native_DFT_error_vs_unaliased_band": 1.326447940291608e-07,
+            "coherent_alias_resampling_error_fraction": 1.32644794027601e-07,
+            "native_node_reconstruction_relative_error": 1.8396156053694133e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 3.0365423094943283e-17,
+            "tail_power_fraction_in_limiting_radiating_band": 3.036542307852106e-17,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 4.816590818358015e-09,
+            "native_DFT_error_vs_unaliased_band": 5.257626219156489e-09,
+            "coherent_alias_resampling_error_fraction": 5.257626202197628e-09,
+            "native_node_reconstruction_relative_error": 2.0860247705902601e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.66143813870956e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.661297142280719e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.5511090902908053e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3265711791001588e-07,
+            "coherent_alias_resampling_error_fraction": 1.326571179547234e-07,
+            "native_node_reconstruction_relative_error": 1.8396156053694133e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 3.0365425433896213e-17,
+            "tail_power_fraction_in_limiting_radiating_band": 3.0365425414335464e-17,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 4.816589501566113e-09,
+            "native_DFT_error_vs_unaliased_band": 5.257626316299694e-09,
+            "coherent_alias_resampling_error_fraction": 5.257626300865012e-09,
+            "native_node_reconstruction_relative_error": 2.0860247705902601e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "u",
+      "fixed_coords_uvs_m": [
+        null,
+        -800.0,
+        -200.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 1.3958737450991348e-06,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.78536055405041e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.78515242142147e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 6.014700717305823e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3381000542387416e-07,
+            "coherent_alias_resampling_error_fraction": 1.3381000540937997e-07,
+            "native_node_reconstruction_relative_error": 2.251732927806277e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.661191473800656e-18,
+            "tail_power_fraction_in_limiting_radiating_band": 9.661191461637036e-18,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.9118142323895596e-09,
+            "native_DFT_error_vs_unaliased_band": 3.054894040374593e-09,
+            "coherent_alias_resampling_error_fraction": 3.0548940381316742e-09,
+            "native_node_reconstruction_relative_error": 2.2943788681693044e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.781537749040381e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.781394080764525e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 6.013492434617267e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3382244870666561e-07,
+            "coherent_alias_resampling_error_fraction": 1.3382244874800585e-07,
+            "native_node_reconstruction_relative_error": 2.251732927806277e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.661190621219671e-18,
+            "tail_power_fraction_in_limiting_radiating_band": 9.66119060624888e-18,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.911813359475036e-09,
+            "native_DFT_error_vs_unaliased_band": 3.0548924223725554e-09,
+            "coherent_alias_resampling_error_fraction": 3.0548923980585487e-09,
+            "native_node_reconstruction_relative_error": 2.2943788681693044e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "u",
+      "fixed_coords_uvs_m": [
+        null,
+        800.0,
+        200.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 1.5450771412515447e-06,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.784725738532913e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.784519287036732e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.930410639874362e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3349414172373462e-07,
+            "coherent_alias_resampling_error_fraction": 1.334941417527644e-07,
+            "native_node_reconstruction_relative_error": 2.252907538803081e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 5.81955497372385e-17,
+            "tail_power_fraction_in_limiting_radiating_band": 5.81955497141201e-17,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 6.254108608375024e-09,
+            "native_DFT_error_vs_unaliased_band": 7.32439451012235e-09,
+            "coherent_alias_resampling_error_fraction": 7.324394522327033e-09,
+            "native_node_reconstruction_relative_error": 2.423183094721392e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 7.780932924839684e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 7.780790409692061e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.9292192524457556e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3350652206018573e-07,
+            "coherent_alias_resampling_error_fraction": 1.3350652212240356e-07,
+            "native_node_reconstruction_relative_error": 2.252907538803081e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 5.819556287296258e-17,
+            "tail_power_fraction_in_limiting_radiating_band": 5.819556284796541e-17,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 6.2541077230703565e-09,
+            "native_DFT_error_vs_unaliased_band": 7.32439588751687e-09,
+            "coherent_alias_resampling_error_fraction": 7.3243958944692806e-09,
+            "native_node_reconstruction_relative_error": 2.423183094721392e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "v",
+      "fixed_coords_uvs_m": [
+        0.0,
+        null,
+        0.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 7.53368138296471e-06,
+      "contrast_deembedding_center_field_error": 4.2309273939975175e-11,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.643471404063068e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.643265675856542e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 4.847590877500836e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3901763650731118e-07,
+            "coherent_alias_resampling_error_fraction": 1.3901763660158234e-07,
+            "native_node_reconstruction_relative_error": 2.248809096518204e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.1689437723915405e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.168938759748884e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.861625525977524e-08,
+            "native_DFT_error_vs_unaliased_band": 4.546898293788697e-08,
+            "coherent_alias_resampling_error_fraction": 4.5468982945426355e-08,
+            "native_node_reconstruction_relative_error": 2.310287577382055e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.639694136033595e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.639551813142188e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 4.846601570267127e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3902960637922292e-07,
+            "coherent_alias_resampling_error_fraction": 1.390296063895855e-07,
+            "native_node_reconstruction_relative_error": 2.248809096518204e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.168854146751535e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.1688503643485512e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.8615865000358632e-08,
+            "native_DFT_error_vs_unaliased_band": 4.547024851030305e-08,
+            "coherent_alias_resampling_error_fraction": 4.54702485157241e-08,
+            "native_node_reconstruction_relative_error": 2.310287577382055e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "v",
+      "fixed_coords_uvs_m": [
+        2000.0,
+        null,
+        0.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 2.1266670228323656e-06,
+      "contrast_deembedding_center_field_error": 2.3403007160842535e-11,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.670833080318005e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.67062681892506e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.033285104107189e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3922987451989453e-07,
+            "coherent_alias_resampling_error_fraction": 1.3922987457227807e-07,
+            "native_node_reconstruction_relative_error": 1.6618769013672379e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.177911028230024e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.1779059884751195e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.9331640217466437e-08,
+            "native_DFT_error_vs_unaliased_band": 4.564711000672054e-08,
+            "coherent_alias_resampling_error_fraction": 4.56471100045114e-08,
+            "native_node_reconstruction_relative_error": 2.0450236055720723e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.6670489212389e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.666906231237682e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.0322607754977675e-08,
+            "native_DFT_error_vs_unaliased_band": 1.3924185884843263e-07,
+            "coherent_alias_resampling_error_fraction": 1.3924185891373463e-07,
+            "native_node_reconstruction_relative_error": 1.6618769013672379e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.1778209663447864e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.1778171635260995e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.933126452286018e-08,
+            "native_DFT_error_vs_unaliased_band": 4.564837955903885e-08,
+            "coherent_alias_resampling_error_fraction": 4.564837956568374e-08,
+            "native_node_reconstruction_relative_error": 2.0450236055720723e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "v",
+      "fixed_coords_uvs_m": [
+        -1000.0,
+        null,
+        -200.0
+      ],
+      "native_spacing_m": 100.0,
+      "peak_source_norm": 1.6752074017116791e-06,
+      "reconstructions": {
+        "10_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.516336799257745e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.516134068315872e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.113123693340854e-08,
+            "native_DFT_error_vs_unaliased_band": 1.379965246524466e-07,
+            "coherent_alias_resampling_error_fraction": 1.3799652466470983e-07,
+            "native_node_reconstruction_relative_error": 2.0780881530700342e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.1628697660413587e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.1628647625278785e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.969774640080824e-08,
+            "native_DFT_error_vs_unaliased_band": 4.5305696090405995e-08,
+            "coherent_alias_resampling_error_fraction": 4.530569609423546e-08,
+            "native_node_reconstruction_relative_error": 2.0060810858795492e-16
+          }
+        },
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 9.512617483017856e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 9.512477235701215e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 5.112083713447943e-08,
+            "native_DFT_error_vs_unaliased_band": 1.380084067200144e-07,
+            "coherent_alias_resampling_error_fraction": 1.380084068238838e-07,
+            "native_node_reconstruction_relative_error": 2.0780881530700342e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 2.1627804715778424e-15,
+            "tail_power_fraction_in_limiting_radiating_band": 2.1627766961067377e-15,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 2.969738630892418e-08,
+            "native_DFT_error_vs_unaliased_band": 4.530695964807887e-08,
+            "coherent_alias_resampling_error_fraction": 4.530695965484569e-08,
+            "native_node_reconstruction_relative_error": 2.0060810858795492e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "s",
+      "fixed_coords_uvs_m": [
+        0.0,
+        0.0,
+        null
+      ],
+      "native_spacing_m": 10.0,
+      "peak_source_norm": 7.53368138296471e-06,
+      "reconstructions": {
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 3.3887273963981683e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.875367275915291e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5109750699486806e-10,
+            "native_DFT_error_vs_unaliased_band": 5.821277345443926e-10,
+            "coherent_alias_resampling_error_fraction": 5.821277666292524e-10,
+            "native_node_reconstruction_relative_error": 2.1781214254400263e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 1.0364050200182802e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.87538691751683e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.510986776169337e-10,
+            "native_DFT_error_vs_unaliased_band": 3.2193244740872945e-10,
+            "coherent_alias_resampling_error_fraction": 3.2193244850117127e-10,
+            "native_node_reconstruction_relative_error": 2.1927195135155956e-16
+          }
+        },
+        "2_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 2.1383785608449113e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.527084785359653e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.4995924647566247e-10,
+            "native_DFT_error_vs_unaliased_band": 6.123729242351296e-10,
+            "coherent_alias_resampling_error_fraction": 6.123730039712366e-10,
+            "native_node_reconstruction_relative_error": 2.1781214254400263e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.687410988383677e-20,
+            "tail_power_fraction_in_limiting_radiating_band": 8.527104896204872e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.4996036642918425e-10,
+            "native_DFT_error_vs_unaliased_band": 3.291481413082725e-10,
+            "coherent_alias_resampling_error_fraction": 3.29148152390347e-10,
+            "native_node_reconstruction_relative_error": 2.1927195135155956e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "s",
+      "fixed_coords_uvs_m": [
+        2000.0,
+        0.0,
+        null
+      ],
+      "native_spacing_m": 10.0,
+      "peak_source_norm": 2.1266670228323656e-06,
+      "reconstructions": {
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 3.2845827256801313e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.855618805164773e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5686585126629235e-10,
+            "native_DFT_error_vs_unaliased_band": 5.731127418631059e-10,
+            "coherent_alias_resampling_error_fraction": 5.731127994886403e-10,
+            "native_node_reconstruction_relative_error": 2.0924402093359528e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 1.0348816528419435e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.855528273228884e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.568664025481704e-10,
+            "native_DFT_error_vs_unaliased_band": 3.2169577336777406e-10,
+            "coherent_alias_resampling_error_fraction": 3.2169576506719714e-10,
+            "native_node_reconstruction_relative_error": 2.1208017794735144e-16
+          }
+        },
+        "2_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 2.085748989569646e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.507602914445873e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5532681753176225e-10,
+            "native_DFT_error_vs_unaliased_band": 6.026736571132062e-10,
+            "coherent_alias_resampling_error_fraction": 6.026737092381122e-10,
+            "native_node_reconstruction_relative_error": 2.0924402093359528e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.671797318328827e-20,
+            "tail_power_fraction_in_limiting_radiating_band": 8.507517231208574e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5532742484361008e-10,
+            "native_DFT_error_vs_unaliased_band": 3.2891602819865843e-10,
+            "coherent_alias_resampling_error_fraction": 3.2891601124902483e-10,
+            "native_node_reconstruction_relative_error": 2.1208017794735144e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "s",
+      "fixed_coords_uvs_m": [
+        1000.0,
+        600.0,
+        null
+      ],
+      "native_spacing_m": 10.0,
+      "peak_source_norm": 4.168466796786838e-06,
+      "reconstructions": {
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 2.6993734153551213e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.875990059330985e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.538216316993957e-10,
+            "native_DFT_error_vs_unaliased_band": 5.195549289695877e-10,
+            "coherent_alias_resampling_error_fraction": 5.195549456049267e-10,
+            "native_node_reconstruction_relative_error": 2.1430968316961884e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 1.0365955970096529e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.875954935208579e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5382237420342153e-10,
+            "native_DFT_error_vs_unaliased_band": 3.219620512108841e-10,
+            "coherent_alias_resampling_error_fraction": 3.2196204685695994e-10,
+            "native_node_reconstruction_relative_error": 1.9918199685821947e-16
+          }
+        },
+        "2_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 1.795658576949936e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.527592659245988e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5253497753984408e-10,
+            "native_DFT_error_vs_unaliased_band": 5.448437718051135e-10,
+            "coherent_alias_resampling_error_fraction": 5.448438010129773e-10,
+            "native_node_reconstruction_relative_error": 2.1430968316961884e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.688963962477295e-20,
+            "tail_power_fraction_in_limiting_radiating_band": 8.527562910063893e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5253564085191325e-10,
+            "native_DFT_error_vs_unaliased_band": 3.2918055005032667e-10,
+            "coherent_alias_resampling_error_fraction": 3.2918055636990367e-10,
+            "native_node_reconstruction_relative_error": 1.9918199685821947e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "s",
+      "fixed_coords_uvs_m": [
+        -2000.0,
+        -1000.0,
+        null
+      ],
+      "native_spacing_m": 10.0,
+      "peak_source_norm": 4.7010266230611647e-07,
+      "reconstructions": {
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 1.2440078996577836e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.825818278949679e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5722973370651334e-10,
+            "native_DFT_error_vs_unaliased_band": 3.5270495069149617e-10,
+            "coherent_alias_resampling_error_fraction": 3.5270496362148327e-10,
+            "native_node_reconstruction_relative_error": 2.2861041180895854e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 1.0318670476026293e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.826272833778248e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5723030289443388e-10,
+            "native_DFT_error_vs_unaliased_band": 3.212268534150214e-10,
+            "coherent_alias_resampling_error_fraction": 3.2122687473695907e-10,
+            "native_node_reconstruction_relative_error": 2.7278382609083535e-16
+          }
+        },
+        "2_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 1.0697634737426091e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.478767190243587e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5559050076915318e-10,
+            "native_DFT_error_vs_unaliased_band": 3.6321160698486315e-10,
+            "coherent_alias_resampling_error_fraction": 3.6321162655731234e-10,
+            "native_node_reconstruction_relative_error": 2.2861041180895854e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.642973945597618e-20,
+            "tail_power_fraction_in_limiting_radiating_band": 8.47919463398196e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.555910191303491e-10,
+            "native_DFT_error_vs_unaliased_band": 3.2844124048089396e-10,
+            "coherent_alias_resampling_error_fraction": 3.2844125293086696e-10,
+            "native_node_reconstruction_relative_error": 2.7278382609083535e-16
+          }
+        }
+      }
+    },
+    {
+      "axis": "s",
+      "fixed_coords_uvs_m": [
+        4000.0,
+        -1000.0,
+        null
+      ],
+      "native_spacing_m": 10.0,
+      "peak_source_norm": 1.0464451804903714e-08,
+      "reconstructions": {
+        "5_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 1.2122406261567456e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.79593884778006e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.56045439394292e-10,
+            "native_DFT_error_vs_unaliased_band": 3.4817248273537537e-10,
+            "coherent_alias_resampling_error_fraction": 3.481724583405509e-10,
+            "native_node_reconstruction_relative_error": 2.0086148989217899e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 1.029930843668649e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.796105557325347e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5604411739085243e-10,
+            "native_DFT_error_vs_unaliased_band": 3.20925356429827e-10,
+            "coherent_alias_resampling_error_fraction": 3.209253571904643e-10,
+            "native_node_reconstruction_relative_error": 1.9313233525240491e-16
+          }
+        },
+        "2_m": {
+          "spline_k3": {
+            "tail_power_fraction_above_native_nyquist": 1.0528490489706796e-19,
+            "tail_power_fraction_in_limiting_radiating_band": 8.449060444927499e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5416684702945067e-10,
+            "native_DFT_error_vs_unaliased_band": 3.582610720543779e-10,
+            "coherent_alias_resampling_error_fraction": 3.5826109428831327e-10,
+            "native_node_reconstruction_relative_error": 2.0086148989217899e-16
+          },
+          "spline_k5": {
+            "tail_power_fraction_above_native_nyquist": 9.622126892692472e-20,
+            "tail_power_fraction_in_limiting_radiating_band": 8.449216599725458e-20,
+            "tail_peak_amplitude_fraction_in_limiting_radiating_band": 1.5416530255811407e-10,
+            "native_DFT_error_vs_unaliased_band": 3.281523520376741e-10,
+            "coherent_alias_resampling_error_fraction": 3.281523679412143e-10,
+            "native_node_reconstruction_relative_error": 1.9313233525240491e-16
+          }
+        }
+      }
+    }
+  ]
+}

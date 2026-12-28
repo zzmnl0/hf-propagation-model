@@ -1,0 +1,191 @@
+{
+  "frequency_MHz": 10.0,
+  "elevation_deg": 25.0,
+  "azimuth_deg": 0.0,
+  "tx_lat_deg": 0.0,
+  "tx_lon_deg": 0.0,
+  "tx_height_km": 0.0,
+  "mode": "O",
+  "environment": "output2\\ray_wave_oneway\\mhz10_v1\\env\\grid_0125.npz",
+  "plasma_coefficient": 80.61638587963631,
+  "height_convention": "WGS84 ellipsoid",
+  "real_collision": true,
+  "integrator": "native",
+  "absorption_convention": "Power dB from first-order Im(k) projected onto the group velocity",
+  "rx_ecef_km": [
+    6261.4432776976955,
+    2.4192437230352675,
+    1210.4048565980659
+  ],
+  "rx_geodetic_deg_km": [
+    11.01288172809285,
+    0.022137459671584002,
+    -9.094947017729282e-13
+  ],
+  "bubble": {
+    "center_ecef_km": [
+      6583.929227485717,
+      0.512728610053337,
+      563.2821952881875
+    ],
+    "axis_ecef": [
+      0.20441303235759228,
+      -0.057042569731722996,
+      0.9772212939967976
+    ],
+    "amplitude": 0.05,
+    "sigma_parallel_km": 150.0,
+    "sigma_perpendicular_km": 50.0
+  },
+  "bubble_center_geodetic_deg_km": [
+    4.9216275985176425,
+    0.004461953389419475,
+    230.0
+  ],
+  "bubble_center_surface_km": 544.2190548594758,
+  "case1": {
+    "result": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1217.8933916935491,
+      "geometric_km": 1344.5423390077267,
+      "turning_height_km": 250.79807075481222,
+      "end_ecef_km": [
+        6261.4432776976955,
+        2.4192437230352675,
+        1210.4048565980659
+      ],
+      "end_lat_deg": 11.01288172809285,
+      "end_lon_deg": 0.022137459671584002,
+      "end_height_km": -9.094947017729282e-13,
+      "arrival_el_deg": 24.62550492233874,
+      "arrival_az_deg": 180.18126911641417,
+      "group_time_ms": 4.653188283639598,
+      "phase_action_rad": 271190.6613342153,
+      "collisional_absorption_dB": 8.82001247998084,
+      "max_shell_residual": 1.4094116984608718e-09,
+      "max_step_km": 0.015625
+    },
+    "integration_check": {
+      "end_to_end_m": 0.005157140278517091,
+      "group_time_ns": -0.019553214082590475,
+      "phase_action_rad": -0.0008253832347691059,
+      "absorption_dB": -4.8448489664565386e-08,
+      "arrival_el_deg": 1.0740441425127756e-07,
+      "arrival_az_deg": -9.281393431592733e-10
+    },
+    "real_collision_impact": {
+      "end_to_end_m": 0.3010735069981881,
+      "group_time_ns": -1.547335770797631,
+      "phase_action_rad": -0.04285963351139799,
+      "absorption_dB": -8.378881473092292e-06,
+      "arrival_el_deg": 1.5502270045431032e-07,
+      "arrival_az_deg": 5.711947892450553e-08
+    },
+    "collisionless_geometry": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1217.893692766598,
+      "geometric_km": 1344.542612379699,
+      "turning_height_km": 250.79807065243313,
+      "end_ecef_km": [
+        6261.443220183686,
+        2.419244838729788,
+        1210.4051521249692
+      ],
+      "end_lat_deg": 11.012884449892619,
+      "end_lon_deg": 0.022137470084166107,
+      "end_height_km": 1.8189894035458565e-12,
+      "arrival_el_deg": 24.62550476731604,
+      "arrival_az_deg": 180.1812690592947,
+      "group_time_ms": 4.653189830975369,
+      "phase_action_rad": 271190.7041938488,
+      "collisional_absorption_dB": 8.820020858862312,
+      "max_shell_residual": 1.5418318843885004e-09,
+      "max_step_km": 0.015625
+    },
+    "weak_damping_check": {
+      "max_complex_shell_residual": 4.440892098500628e-16,
+      "max_normalized_imaginary_wavevector": 4.206602024323081e-05,
+      "max_normalized_real_correction": 7.446492871004936e-10,
+      "exact_projected_absorption_dB": 8.820012480762715,
+      "first_order_projected_absorption_dB": 8.82001248012111,
+      "exact_minus_linear_dB": 6.416058795366553e-10
+    }
+  },
+  "bubble_only": {
+    "result": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1212.954183545092,
+      "geometric_km": 1340.529203042862,
+      "turning_height_km": 251.50419218452316,
+      "end_ecef_km": [
+        6262.384924602056,
+        1.9468582957163192,
+        1205.55708636254
+      ],
+      "end_lat_deg": 10.968237128804203,
+      "end_lon_deg": 0.017812185198453928,
+      "end_height_km": 0.0,
+      "arrival_el_deg": 24.885220400525114,
+      "arrival_az_deg": 180.13435493834902,
+      "group_time_ms": 4.639469345369828,
+      "phase_action_rad": 270375.51705450495,
+      "collisional_absorption_dB": 8.763078430012232,
+      "max_shell_residual": 8.664254869117372e-10,
+      "max_step_km": 0.015625
+    },
+    "integration_check": {
+      "end_to_end_m": 0.006894770075543259,
+      "group_time_ns": -0.026697668381592266,
+      "phase_action_rad": -0.001109540171455592,
+      "absorption_dB": -3.741107335031302e-08,
+      "arrival_el_deg": -8.592012434860408e-08,
+      "arrival_az_deg": -1.77351466845721e-10
+    },
+    "real_collision_impact": {
+      "end_to_end_m": 0.26962417593627,
+      "group_time_ns": -1.4420886472812922,
+      "phase_action_rad": -0.03692150698043406,
+      "absorption_dB": -8.0919293150572e-06,
+      "arrival_el_deg": -6.160257406406799e-07,
+      "arrival_az_deg": 1.4557136296389217e-07
+    },
+    "collisionless_geometry": {
+      "termination": "ground",
+      "reached_end": true,
+      "surface_km": 1212.9544531688473,
+      "geometric_km": 1340.5294466924774,
+      "turning_height_km": 251.50419239023813,
+      "end_ecef_km": [
+        6262.384873302076,
+        1.9468582471692775,
+        1205.5573510614367
+      ],
+      "end_lat_deg": 10.968239566316603,
+      "end_lon_deg": 0.01781218490020084,
+      "end_height_km": -1.8189894035458565e-12,
+      "arrival_el_deg": 24.885221016550855,
+      "arrival_az_deg": 180.13435479277766,
+      "group_time_ms": 4.639470787458475,
+      "phase_action_rad": 270375.5539760119,
+      "collisional_absorption_dB": 8.763086521941547,
+      "max_shell_residual": 1.2522319847718677e-09,
+      "max_step_km": 0.015625
+    },
+    "weak_damping_check": {
+      "max_complex_shell_residual": 4.440892098500697e-16,
+      "max_normalized_imaginary_wavevector": 4.2083567351254136e-05,
+      "max_normalized_real_correction": 9.557742108188423e-10,
+      "exact_projected_absorption_dB": 8.763078428125008,
+      "first_order_projected_absorption_dB": 8.76307843003644,
+      "exact_minus_linear_dB": -1.911432789825085e-09
+    },
+    "peak_depletion_percent": 4.84701493019728,
+    "path_length_above_2p5_percent_km": 203.14255431440677,
+    "miss_rx_m": 4960.919712849461,
+    "miss_east_m": -472.74926559498226,
+    "miss_north_m": -4938.343095534957
+  }
+}

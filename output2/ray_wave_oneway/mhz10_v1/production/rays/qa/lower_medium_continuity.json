@@ -1,0 +1,656 @@
+{
+  "environment": "output2\\ray_wave_oneway\\mhz10_v1\\env\\grid_0125.npz",
+  "max_ray_step_km": 0.01562500000002842,
+  "complete_ray_nodes": 86065,
+  "low_layer_nodes_below_150km": 49915,
+  "trace_initial_h_km": 0.0,
+  "trace_terminal_h_km": -9.094947017729282e-13,
+  "field_formula": "spline in log1p Ne and collision rates on frozen WGS84 field; fixed lat/lon vertical finite differences",
+  "columns": [
+    "Ne [m^-3]",
+    "effective nu [s^-1]"
+  ],
+  "remark": "Check whether jumps are in values, or numerically detectable slopes at the lower density clamp.",
+  "boundaries": [
+    {
+      "height_km": 55.0,
+      "leg": "up",
+      "latitude_deg": 1.0374190644757753,
+      "longitude_deg": 0.0,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 0.0,
+          "nu_center_s": 66542304.58590497,
+          "gradient_left": [
+            0.0,
+            -8751112.07190901
+          ],
+          "gradient_right": [
+            0.0,
+            -8751112.012192607
+          ],
+          "span_ne_m3": 0.0,
+          "span_nu_s": -3500.4442970901728,
+          "x_gradient_jump_per_km": 0.0
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 0.0,
+          "nu_center_s": 66542304.58590497,
+          "gradient_left": [
+            0.0,
+            -8751113.166473806
+          ],
+          "gradient_right": [
+            0.0,
+            -8751111.559569836
+          ],
+          "span_ne_m3": 0.0,
+          "span_nu_s": -350.0444812849164,
+          "x_gradient_jump_per_km": 0.0
+        }
+      ]
+    },
+    {
+      "height_km": 55.0,
+      "leg": "down",
+      "latitude_deg": 9.958538585881929,
+      "longitude_deg": 0.018772642499006464,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 0.0,
+          "nu_center_s": 66243917.48049179,
+          "gradient_left": [
+            0.0,
+            -8706308.35255608
+          ],
+          "gradient_right": [
+            0.0,
+            -8706308.4696047
+          ],
+          "span_ne_m3": 0.0,
+          "span_nu_s": -3482.5229192897677,
+          "x_gradient_jump_per_km": 0.0
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 0.0,
+          "nu_center_s": 66243917.48049179,
+          "gradient_left": [
+            0.0,
+            -8706308.309175074
+          ],
+          "gradient_right": [
+            0.0,
+            -8706308.786384761
+          ],
+          "span_ne_m3": 0.0,
+          "span_nu_s": -348.2523297891021,
+          "x_gradient_jump_per_km": 0.0
+        }
+      ]
+    },
+    {
+      "height_km": 65.0,
+      "leg": "up",
+      "latitude_deg": 1.2200591388047255,
+      "longitude_deg": 4.9588688693596354e-21,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 4.0245123817186376e-11,
+          "nu_center_s": 16775027.405302994,
+          "gradient_left": [
+            3.018384286288978e-07,
+            -2437811.6299863905
+          ],
+          "gradient_right": [
+            44.24564297904624,
+            -2437811.624663882
+          ],
+          "span_ne_m3": 0.00892943507528214,
+          "span_nu_s": -975.1247204057872,
+          "x_gradient_jump_per_km": 3.56692380355829e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 4.0245123817186376e-11,
+          "nu_center_s": 16775027.405302994,
+          "gradient_left": [
+            3.0183842862889777e-06,
+            -2437811.670359224
+          ],
+          "gradient_right": [
+            44.24993669897695,
+            -2437811.498576775
+          ],
+          "span_ne_m3": 0.000885790170802049,
+          "span_nu_s": -97.51246516779065,
+          "x_gradient_jump_per_km": 3.5672697287429744e-11
+        }
+      ]
+    },
+    {
+      "height_km": 65.0,
+      "leg": "down",
+      "latitude_deg": 9.773044755608227,
+      "longitude_deg": 0.01818294090606261,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 4.0076164954295694e-11,
+          "nu_center_s": 16765849.102774473,
+          "gradient_left": [
+            3.005712371572177e-07,
+            -2417968.4611363336
+          ],
+          "gradient_right": [
+            44.05991494830134,
+            -2417968.4705706313
+          ],
+          "span_ne_m3": 0.008891766549961835,
+          "span_nu_s": -967.1872614901513,
+          "x_gradient_jump_per_km": 3.55195108106525e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 4.0076164954295694e-11,
+          "nu_center_s": 16765849.102774473,
+          "gradient_left": [
+            3.0057123715721766e-06,
+            -2417968.3008696884
+          ],
+          "gradient_right": [
+            44.064168922592174,
+            -2417968.5657378286
+          ],
+          "span_ne_m3": 0.0008820696646965578,
+          "span_nu_s": -96.71873712539673,
+          "x_gradient_jump_per_km": 3.552293803019501e-11
+        }
+      ]
+    },
+    {
+      "height_km": 68.0,
+      "leg": "up",
+      "latitude_deg": 1.2745189951142393,
+      "longitude_deg": 1.0056074517978911e-08,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 214545051.70019817,
+          "nu_center_s": 10765461.72486578,
+          "gradient_left": [
+            52033430.16847968,
+            -1634644.8627393693
+          ],
+          "gradient_right": [
+            52033440.78414142,
+            -1634644.850208424
+          ],
+          "span_ne_m3": 20812.34890279174,
+          "span_nu_s": -653.8579035066068,
+          "x_gradient_jump_per_km": 8.557962832239614e-12
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 214545051.70019817,
+          "nu_center_s": 10765461.72486578,
+          "gradient_left": [
+            52033450.32259821,
+            -1634645.078424364
+          ],
+          "gradient_right": [
+            52033445.85224985,
+            -1634644.9216362087
+          ],
+          "span_ne_m3": 2081.327534109354,
+          "span_nu_s": -65.38579667173326,
+          "x_gradient_jump_per_km": 3.6038332825736543e-12
+        }
+      ]
+    },
+    {
+      "height_km": 68.0,
+      "leg": "down",
+      "latitude_deg": 9.717740850852467,
+      "longitude_deg": 0.0180072443273546,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 214545155.70841962,
+          "nu_center_s": 10782956.279691763,
+          "gradient_left": [
+            54562706.16091788,
+            -1633379.305251874
+          ],
+          "gradient_right": [
+            54562716.78350866,
+            -1633379.2969258502
+          ],
+          "span_ne_m3": 21824.0589607656,
+          "span_nu_s": -653.3516665697098,
+          "x_gradient_jump_per_km": 8.563548773827602e-12
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 214545155.70841962,
+          "nu_center_s": 10782956.279691763,
+          "gradient_left": [
+            54562727.51465439,
+            -1633379.5376587657
+          ],
+          "gradient_right": [
+            54562719.21247243,
+            -1633379.276283085
+          ],
+          "span_ne_m3": 2182.498510479927,
+          "span_nu_s": -65.33517212234437,
+          "x_gradient_jump_per_km": 6.692919044619705e-12
+        }
+      ]
+    },
+    {
+      "height_km": 70.0,
+      "leg": "up",
+      "latitude_deg": 1.310751456673169,
+      "longitude_deg": 3.174461830127261e-08,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 326666429.8765324,
+          "nu_center_s": 7880573.775577637,
+          "gradient_left": [
+            59496964.88648653,
+            -1263177.1891191602
+          ],
+          "gradient_right": [
+            59496964.83254433,
+            -1263177.1879293956
+          ],
+          "span_ne_m3": 23798.78210747242,
+          "span_nu_s": -505.27079428639263,
+          "x_gradient_jump_per_km": 4.3486254943055424e-14
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 326666429.8765324,
+          "nu_center_s": 7880573.775577637,
+          "gradient_left": [
+            59496967.302262776,
+            -1263177.2361928597
+          ],
+          "gradient_right": [
+            59496966.86416864,
+            -1263177.2362394258
+          ],
+          "span_ne_m3": 2379.878591001034,
+          "span_nu_s": -50.52708747424185,
+          "x_gradient_jump_per_km": 3.5317566169221813e-13
+        }
+      ]
+    },
+    {
+      "height_km": 70.0,
+      "leg": "down",
+      "latitude_deg": 9.680948159109931,
+      "longitude_deg": 0.01789037841789495,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 332773227.34692127,
+          "nu_center_s": 7897374.424215204,
+          "gradient_left": [
+            62925642.913132906,
+            -1264397.9018786922
+          ],
+          "gradient_right": [
+            62925641.77632332,
+            -1264397.8781439364
+          ],
+          "span_ne_m3": 25170.252665400505,
+          "span_nu_s": -505.75920284260064,
+          "x_gradient_jump_per_km": 9.164548037584802e-13
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 332773227.34692127,
+          "nu_center_s": 7897374.424215204,
+          "gradient_left": [
+            62925647.75347709,
+            -1264397.9894928634
+          ],
+          "gradient_right": [
+            62925639.913976185,
+            -1264397.8470936418
+          ],
+          "span_ne_m3": 2517.0256876945496,
+          "span_nu_s": -50.575916746631265,
+          "x_gradient_jump_per_km": 6.319922299873332e-12
+        }
+      ]
+    },
+    {
+      "height_km": 118.0,
+      "leg": "up",
+      "latitude_deg": 2.3244256174490188,
+      "longitude_deg": 0.00019603896211932903,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 148154080400.3026,
+          "nu_center_s": 4042.4925864847482,
+          "gradient_left": [
+            1504068357.1624756,
+            -352.0563422966916
+          ],
+          "gradient_right": [
+            1504068358.4594727,
+            -352.05635187594453
+          ],
+          "span_ne_m3": 601627.2738952637,
+          "span_nu_s": -0.14082253158267122,
+          "x_gradient_jump_per_km": 1.045592163050703e-12
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 148154080400.3026,
+          "nu_center_s": 4042.4925864847482,
+          "gradient_left": [
+            1504068402.0996091,
+            -352.0563354641126
+          ],
+          "gradient_right": [
+            1504068453.979492,
+            -352.056425037972
+          ],
+          "span_ne_m3": 60162.73449707031,
+          "span_nu_s": -0.014082254328059207,
+          "x_gradient_jump_per_km": 4.182368652202812e-11
+        }
+      ]
+    },
+    {
+      "height_km": 118.0,
+      "leg": "down",
+      "latitude_deg": 8.641170277559953,
+      "longitude_deg": 0.01446447489665782,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 150318569884.7655,
+          "nu_center_s": 4084.1271826488473,
+          "gradient_left": [
+            871746511.5356445,
+            -357.18370151244017
+          ],
+          "gradient_right": [
+            871746519.7753906,
+            -357.1836953608454
+          ],
+          "span_ne_m3": 348698.45513916016,
+          "span_nu_s": -0.14287344038257288,
+          "x_gradient_jump_per_km": 6.642585506439759e-12
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 150318569884.7655,
+          "nu_center_s": 4084.1271826488473,
+          "gradient_left": [
+            871746402.7404784,
+            -357.18373641202555
+          ],
+          "gradient_right": [
+            871746722.4121093,
+            -357.1836882656498
+          ],
+          "span_ne_m3": 34869.85986328125,
+          "span_nu_s": -0.014287347780737036,
+          "x_gradient_jump_per_km": 2.577077154813203e-10
+        }
+      ]
+    },
+    {
+      "height_km": 155.0,
+      "leg": "up",
+      "latitude_deg": 3.3295602963833586,
+      "longitude_deg": 0.0010762524967943001,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 186984450823.05203,
+          "nu_center_s": 683.0280838094242,
+          "gradient_left": [
+            114547466.12548828,
+            -21.612466264286923
+          ],
+          "gradient_right": [
+            114547481.00280762,
+            -21.612466015312748
+          ],
+          "span_ne_m3": 45819.09143066406,
+          "span_nu_s": -0.008644988006835774,
+          "x_gradient_jump_per_km": 1.1993557164405121e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 186984450823.05203,
+          "nu_center_s": 683.0280838094242,
+          "gradient_left": [
+            114547293.0908203,
+            -21.61246707146347
+          ],
+          "gradient_right": [
+            114547509.76562499,
+            -21.612466878195846
+          ],
+          "span_ne_m3": 4581.899017333984,
+          "span_nu_s": -0.0008644986761510154,
+          "x_gradient_jump_per_km": 1.7467539665082332e-10
+        }
+      ]
+    },
+    {
+      "height_km": 155.0,
+      "leg": "down",
+      "latitude_deg": 7.656741957308935,
+      "longitude_deg": 0.0112371278925465,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 169075014435.413,
+          "nu_center_s": 659.3198071587839,
+          "gradient_left": [
+            -98489383.01086426,
+            -21.5026460585932
+          ],
+          "gradient_right": [
+            -98489399.33776855,
+            -21.502646001181347
+          ],
+          "span_ne_m3": -39395.62106323242,
+          "span_nu_s": -0.008601056764746318,
+          "x_gradient_jump_per_km": 1.3162160170167672e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 169075014435.413,
+          "nu_center_s": 659.3198071587839,
+          "gradient_left": [
+            -98489124.29809569,
+            -21.50264893145959
+          ],
+          "gradient_right": [
+            -98489575.19531249,
+            -21.502647342686032
+          ],
+          "span_ne_m3": -3939.5733947753906,
+          "span_nu_s": -0.0008601058582371479,
+          "x_gradient_jump_per_km": 3.634970402135091e-10
+        }
+      ]
+    },
+    {
+      "height_km": 220.0,
+      "leg": "up",
+      "latitude_deg": 4.750411301415387,
+      "longitude_deg": 0.00409118863720425,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 41672048804.4809,
+          "nu_center_s": 67.94956507982444,
+          "gradient_left": [
+            -438803264.2555237,
+            -1.774472643774061
+          ],
+          "gradient_right": [
+            -438803280.22003174,
+            -1.7744726855184467
+          ],
+          "span_ne_m3": -175521.3330230713,
+          "span_nu_s": -0.0007097890874945278,
+          "x_gradient_jump_per_km": 1.2870009418727033e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 41672048804.4809,
+          "nu_center_s": 67.94956507982444,
+          "gradient_left": [
+            -438803234.48181146,
+            -1.7744726147128629
+          ],
+          "gradient_right": [
+            -438803331.375122,
+            -1.774472859139564
+          ],
+          "span_ne_m3": -17552.131317138672,
+          "span_nu_s": -7.097890812701735e-05,
+          "x_gradient_jump_per_km": 7.81118851220231e-11
+        }
+      ]
+    },
+    {
+      "height_km": 220.0,
+      "leg": "down",
+      "latitude_deg": 6.265950950944747,
+      "longitude_deg": 0.007775312972755945,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 42923084024.85587,
+          "nu_center_s": 69.32235176227609,
+          "gradient_left": [
+            -456665066.6618347,
+            -1.8151659902088113
+          ],
+          "gradient_right": [
+            -456665071.62094116,
+            -1.815166018417358
+          ],
+          "span_ne_m3": -182666.03008270264,
+          "span_nu_s": -0.0007260665705501879,
+          "x_gradient_jump_per_km": 3.997852388135041e-12
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 42923084024.85587,
+          "nu_center_s": 69.32235176227609,
+          "gradient_left": [
+            -456665023.0407714,
+            -1.8151658245812994
+          ],
+          "gradient_right": [
+            -456665045.3567504,
+            -1.815166197971507
+          ],
+          "span_ne_m3": -18266.60213470459,
+          "span_nu_s": -7.260664133923456e-05,
+          "x_gradient_jump_per_km": 1.7990335746607683e-11
+        }
+      ]
+    },
+    {
+      "height_km": 250.0,
+      "leg": "up",
+      "latitude_deg": 5.402094209645256,
+      "longitude_deg": 0.005632931639562278,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 300884134879.73016,
+          "nu_center_s": 158.10428030239808,
+          "gradient_left": [
+            21535781919.86084,
+            8.12707572102056
+          ],
+          "gradient_right": [
+            21535781895.90454,
+            8.127075712494047
+          ],
+          "span_ne_m3": 8614312.65826416,
+          "span_nu_s": 0.0032508300895131015,
+          "x_gradient_jump_per_km": 1.931270230576004e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 300884134879.73016,
+          "nu_center_s": 158.10428030239808,
+          "gradient_left": [
+            21535782212.82959,
+            8.127075849273524
+          ],
+          "gradient_right": [
+            21535781973.2666,
+            8.127075844299725
+          ],
+          "span_ne_m3": 861431.2863769531,
+          "span_nu_s": 0.0003250830322656384,
+          "x_gradient_jump_per_km": 1.9312702305760042e-10
+        }
+      ]
+    },
+    {
+      "height_km": 250.0,
+      "leg": "down",
+      "latitude_deg": 5.613768794357731,
+      "longitude_deg": 0.00622374112292556,
+      "offsets": [
+        {
+          "half_distance_m": 0.2,
+          "ne_center_m3": 300884134879.7291,
+          "nu_center_s": 157.98472297312708,
+          "gradient_left": [
+            21535781708.984375,
+            8.126928907330466
+          ],
+          "gradient_right": [
+            21535781753.845215,
+            8.12692892353084
+          ],
+          "span_ne_m3": 8614312.58770752,
+          "span_nu_s": 0.0032507713584095654,
+          "x_gradient_jump_per_km": 3.6165187757283137e-11
+        },
+        {
+          "half_distance_m": 0.02,
+          "ne_center_m3": 300884134879.7291,
+          "nu_center_s": 157.98472297312708,
+          "gradient_left": [
+            21535784463.500977,
+            8.126929999718868
+          ],
+          "gradient_right": [
+            21535784559.631348,
+            8.126929982665843
+          ],
+          "span_ne_m3": 861431.3216552734,
+          "span_nu_s": 0.0003250771752618675,
+          "x_gradient_jump_per_km": 7.749683090846386e-11
+        }
+      ]
+    }
+  ]
+}

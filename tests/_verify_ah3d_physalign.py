@@ -73,7 +73,7 @@ def main():
                 assert direct.plasma_coefficient == factory.plasma_coefficient == expected
                 assert factory.compatibility_mode == direct.compatibility_mode
                 assert direct.spatial_fd_base_km == (
-                    saved["spatial_fd_base_km"] if compat else config.AH3D_L2_SPATIAL_FD_BASE_KM)
+                    saved["spatial_fd_base_km"] if compat else config.AH3D_RESEARCH_SPATIAL_FD_BASE_KM)
                 rows.append(dict(compatibility=compat, requested=value, actual=expected))
         compatibility["enable"] = False
         for bad in (0., -1., float("nan"), float("inf")):
@@ -127,10 +127,10 @@ def main():
             params = {"collision_model": "constant", "nu0_s": 1e5}
             absorption = complex_absorption_ecef_ray_dB(path_ray, provider, params)
             doubled = complex_absorption_ecef_ray_dB(path_ray, provider, params, two_way=True)
-            index = complex_refractive_index_ah(
-                10., 1e11, 1e5, segment, geomag={"fH_MHz": 0.}, plasma_coefficient=coefficient)
-            expected = 8.686 * 2 * (omega / C_KM_S / 1000) * index.imag * np.linalg.norm(segment) * 1000
-            assert math.isclose(absorption["abs_total_dB"], expected, rel_tol=2e-14)
+            eps_r = 1. - coefficient * 1e11 / (1e14 * (1. + 1j * 1e5 / omega))
+            field_ratio = np.exp(1j * (omega / C_KM_S) * np.sqrt(eps_r) * np.linalg.norm(segment))
+            expected = -10. * np.log10(abs(field_ratio)**2)
+            assert math.isclose(absorption["abs_total_dB"], expected, rel_tol=5e-12)
             assert absorption["abs_total_dB"] > 0.
             assert doubled["abs_total_dB"] == 2 * absorption["abs_total_dB"]
             assert absorption["plasma_coefficient"] == coefficient

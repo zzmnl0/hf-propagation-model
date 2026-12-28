@@ -1,9 +1,10 @@
 ﻿"""Appleton-Hartree collisional complex absorption path integral.
 
 The absorption model evaluates the collisional Appleton-Hartree complex
-phase index along an already traced ray and integrates intensity attenuation,
+phase index along an already traced ray. The field magnitude decays as
+exp(-integral(k0 Im(n) ds)), so the power loss in decibels is
 
-    A_dB = 8.686 * integral(2 k0 Im(n) ds).
+    A_dB = (20 / ln(10)) * integral(k0 Im(n) ds).
 
 This couples absorption to electron density, collision frequency, geomagnetic
 field, propagation direction, and O/X branch without changing the real-valued
@@ -18,6 +19,9 @@ from config import GEOMAG, K_FP, LINK_BEARING_DEG
 from utils import ecef_to_geodetic, freq_to_k0
 from .dispersion_ah import C_KM_S
 from .geomagnetic_field_3d import GYRO_MHZ_PER_T
+
+
+_DB_PER_AMPLITUDE_NEPER = 20.0 / np.log(10.0)
 
 
 def _b_hat_from_geomag(geomag: dict | None = None) -> np.ndarray:
@@ -159,7 +163,7 @@ def complex_absorption_path_dB(
             continue
         n_c = complex_refractive_index_ah(
             freq_MHz, Ne, nu, seg, wave_mode=wave_mode, geomag=geomag)
-        one_way += 8.686 * 2.0 * k0_m * max(float(n_c.imag), 0.0) * ds_m
+        one_way += _DB_PER_AMPLITUDE_NEPER * k0_m * max(float(n_c.imag), 0.0) * ds_m
 
     one_way = float(max(one_way, 0.0))
     total = one_way * (2.0 if two_way else 1.0)
@@ -232,7 +236,7 @@ def complex_absorption_ecef_ray_dB(
         index = complex_refractive_index_ah(
             frequency, Ne, collision, segment, wave_mode=branch,
             geomag=geomag_local, b_hat=b_hat, plasma_coefficient=coefficient)
-        one_way += 8.686 * 2.0 * k0_m * max(float(index.imag), 0.0) * ds_m
+        one_way += _DB_PER_AMPLITUDE_NEPER * k0_m * max(float(index.imag), 0.0) * ds_m
     one_way = float(max(one_way, 0.0))
     return {
         "abs_complex_dB": one_way,

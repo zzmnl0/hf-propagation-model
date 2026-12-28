@@ -1,0 +1,23 @@
+{
+  "pdf": "D:\\code11\\IRI01\\IRI03\\TID\\code\\output2\\ray_wave_oneway\\mhz10_v1\\production\\bubble\\rx\\figure_checks\\bubble_atlas.pdf",
+  "auditable": true,
+  "verdict": "PASS",
+  "page_count": 1,
+  "visible_text_box_count": 268,
+  "text_trace_count": 473,
+  "stroke_path_count": 288,
+  "filled_region_count": 175,
+  "image_region_count": 6,
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "contained_fill_overlays": 53,
+    "contained_image_overlays": 10
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": []
+}

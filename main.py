@@ -139,8 +139,9 @@ def _scenario_provider(kind, *, components=None):
 
 def _provider_slice(provider, z_km=None):
     z_axis = cfg.BG_Z if z_km is None else np.asarray(z_km, dtype=float)
+    tx, _ = cfg.ah3d_station_positions(cfg.UPDATE2['AH3D_COORDINATE_MODEL'])
     return provider.sample_link_plane(
-        cfg.TX_GEOCENTRIC, cfg.LINK_BEARING_DEG, cfg.BG_X, z_axis, t=0.0)
+        tx, cfg.LINK_BEARING_DEG, cfg.BG_X, z_axis, t=0.0)
 
 
 def _make_n3d(provider):
@@ -167,9 +168,12 @@ def _shoot_rays_fan_reference_3d(n3d, rt_config=None):
         raise RuntimeError('formal main entry requires ECEF AH3D; no legacy fallback')
     from models.unified_hybrid_pipeline import (
         UnifiedPropagationRequest, run_unified_pipeline)
+    coordinate_model = cfg.UPDATE2['AH3D_COORDINATE_MODEL']
+    tx, rx = cfg.ah3d_station_positions(coordinate_model)
     request = UnifiedPropagationRequest(
         scenario='main_validation_fan', provider=n3d,
-        tx_geocentric=cfg.TX_GEOCENTRIC, rx_geocentric=cfg.RX_GEOCENTRIC,
+        tx_geocentric=tx, rx_geocentric=rx, coordinate_model=coordinate_model,
+        freq_MHz=cfg.FREQ_MHZ,
         bearing_deg=cfg.LINK_BEARING_DEG,
         earth_radius_km=cfg.EARTH_MODEL['radius_km'], solver='ah3d_ecef',
         rt_config=dict(rt_config), make_ray_fan=True, make_p2p=False, make_pd=False)
@@ -184,9 +188,12 @@ def _find_all_rays_reference_3d(n3d, rays_fan=None, environment=None):
         raise RuntimeError('formal main entry requires ECEF AH3D; no legacy fallback')
     from models.unified_hybrid_pipeline import (
         UnifiedPropagationRequest, run_unified_pipeline)
+    coordinate_model = cfg.UPDATE2['AH3D_COORDINATE_MODEL']
+    tx, rx = cfg.ah3d_station_positions(coordinate_model)
     request = UnifiedPropagationRequest(
         scenario='main_validation_p2p', provider=n3d,
-        tx_geocentric=cfg.TX_GEOCENTRIC, rx_geocentric=cfg.RX_GEOCENTRIC,
+        tx_geocentric=tx, rx_geocentric=rx, coordinate_model=coordinate_model,
+        freq_MHz=cfg.FREQ_MHZ,
         bearing_deg=cfg.LINK_BEARING_DEG,
         earth_radius_km=cfg.EARTH_MODEL['radius_km'], solver='ah3d_ecef',
         environment=environment,
@@ -398,25 +405,32 @@ def _make_iono_params(enable_tid=False, enable_es=False,
     }
 
 
-def _make_link_info():
-    return {
-        'TX_LAT':   cfg.TX_LAT,
-        'TX_LON':   cfg.TX_LON,
+def _make_link_info(provider=None):
+    coordinate_model = cfg.UPDATE2['AH3D_COORDINATE_MODEL']
+    tx, _ = cfg.ah3d_station_positions(coordinate_model)
+    info = {
+        'TX_LAT':   tx[0],
+        'TX_LON':   tx[1],
         'freq_MHz': cfg.FREQ_MHZ,
         'Pt_W':     cfg.PT_W,
         'RX_km':    cfg.RX_RANGE,
         'IRI_DT':   cfg.IRI_DT,
         'IRI_LAT':  cfg.IRI_LAT,
         'IRI_LON':  cfg.IRI_LON,
-        'earth_model': cfg.EARTH_MODEL['name'],
+        'earth_model': 'WGS84' if coordinate_model == 'wgs84_geodetic_ecef' else 'sphere',
         'earth_radius_km': cfg.EARTH_MODEL['radius_km'],
-        'coordinate_model': 'geocentric lat/lon/height -> ECEF state',
+        'coordinate_model': coordinate_model,
         'oneway_or_twoway': 'one_way',
         'reflection_coupling': 'on',
         'ray_pe_coupling': 'archived_local_2p5d_not_in_production_chain',
         'scatter_coupling': ('on' if cfg.UPDATE2.get(
             'SCATTER_PD', {}).get('apply_to_pd', False) else 'diagnostic_only'),
     }
+    metadata = {} if provider is None else provider.get_metadata()
+    if 'epoch_utc' in metadata:
+        info.update(IRI_DT=metadata['epoch_utc'], background_name=metadata['name'])
+        del info['IRI_LAT'], info['IRI_LON']
+    return info
 
 
 def _make_pert_info(enable_tid=False, enable_es=False, enable_bubble=False):
@@ -569,7 +583,10 @@ def check_env() -> bool:
     print("=" * 55)
     print("  Environment check (3-D mode)")
     print("=" * 55)
-    for name in ('numpy', 'scipy', 'matplotlib', 'iri2016'):
+    modules = ('numpy', 'scipy', 'matplotlib')
+    if not cfg.UPDATE2['EXTERNAL_NE_PROVIDER'].get('enable', False):
+        modules += ('iri2016',)
+    for name in modules:
         try:
             mod = __import__(name)
             ver = getattr(mod, '__version__', 'unknown')
@@ -590,8 +607,8 @@ def _plot_x_limits():
     return (float(cfg.BG_X[0]), float(cfg.BG_X[-1]))
 
 
-def _save_p2p_modes_plot(scenario, modes, Ne_2d, pert_info=None, title=None):
-    link_info = _make_link_info()
+def _save_p2p_modes_plot(scenario, modes, Ne_2d, pert_info=None, title=None, provider=None):
+    link_info = _make_link_info(provider)
     if any(m.get('tau_2way_ms') is not None for m in modes):
         link_info['oneway_or_twoway'] = 'two_way'
     if modes:
@@ -614,21 +631,23 @@ def run_baseline():
     """IRI background only, 3-D ray tracer.
     Saves tx_fan_baseline.png, pd_baseline.png."""
     print("=" * 55)
-    print("  Scenario 0: Baseline (IRI only, 3-D RT)")
+    print("  Scenario 0: Baseline (3-D RT)")
     print("=" * 55)
 
     provider = _scenario_provider('baseline')
+    link_info = _make_link_info(provider)
+    background = link_info.get('background_name', 'IRI baseline')
     Ne_2d = _provider_slice(provider)
     print("  Ne field: shape {}  max = {:.2e} m^-3".format(
-        Ne_2d.shape, float(Ne_2d.max())))
+        Ne_2d.shape, float(np.nanmax(Ne_2d))))
 
     n3d    = _make_n3d(provider)
     rays3d = _shoot_rays_fan_reference_3d(n3d)
     print("  Ray fan : {} rays".format(len(rays3d)))
 
     fig, _ = plot_tx_ray_fan(_rays3d_to_fan(rays3d), Ne_2d, cfg.BG_X, cfg.BG_Z,
-                          title='Ray Fan - IRI baseline (3-D)',
-                          link_info=_make_link_info(),
+                          title=f'Ray Fan - {background} (3-D)',
+                          link_info=link_info,
                           pert_info=_make_pert_info(),
                           xlim=_plot_x_limits())
     _save(fig, 'tx_fan_baseline.png')
@@ -644,8 +663,8 @@ def run_baseline():
     _print_main(main)
     csv_path = save_modes_csv('baseline', modes, tau_ax, pd, cfg.FREQ_MHZ, _OUT)
     print("  Saved: output/{}".format(os.path.basename(csv_path)))
-    _save_p2p_modes_plot('baseline', modes, Ne_2d)
-    _plot_pd(tau_ax, pd, modes, title='P-D - IRI baseline (3-D)',
+    _save_p2p_modes_plot('baseline', modes, Ne_2d, provider=provider)
+    _plot_pd(tau_ax, pd, modes, title=f'P-D - {background} (3-D)',
              filename='pd_baseline.png')
 
 
@@ -1049,13 +1068,14 @@ if __name__ == '__main__':
     _enable_main_reference_physics()
 
     run_baseline()
-    run_with_tid()
-    run_with_es()
-    run_with_bubble()
-    run_full()
-    run_with_OX()
-    run_radar_point_target()
-    run_with_spreadf()
+    if not cfg.UPDATE2['EXTERNAL_NE_PROVIDER'].get('enable', False):
+        run_with_tid()
+        run_with_es()
+        run_with_bubble()
+        run_full()
+        run_with_OX()
+        run_radar_point_target()
+        run_with_spreadf()
 
 
 

@@ -1,0 +1,70 @@
+{
+  "refined": {
+    "freq_hz": 10000000.0,
+    "section_interval_km": 0.125,
+    "step_km": 0.0078125,
+    "ray_offset_scale": 0.25,
+    "cases": {
+      "A": {
+        "direct": {
+          "transfer": [
+            -0.19247007164979293,
+            -0.09651836147689258
+          ],
+          "transfer_reference": [
+            -0.19245464254190758,
+            -0.09652312825048658
+          ],
+          "power_W": 0.04636052258306053,
+          "relative_power": 0.00010826891014281692,
+          "phase_rad": -5.191450858720788e-05,
+          "abs_transfer": 1.6148668695413486e-05
+        },
+        "tails": {},
+        "min_flux_W_m2": 0.0002765143339817811,
+        "max_raw_symplectic_defect": 0.007436702839038354,
+        "max_relative_matrix_correction": 0.002825542663007175,
+        "initial_power_W": 0.9999999999999992
+      },
+      "B": {
+        "direct": {
+          "transfer": [
+            -0.11907341895644323,
+            0.10122004266510141
+          ],
+          "transfer_reference": [
+            -0.11906823601947426,
+            0.10122113176846921
+          ],
+          "power_W": 0.02442397613910161,
+          "relative_power": 4.150986306394877e-05,
+          "phase_rad": 2.6789820744140962e-05,
+          "abs_transfer": 5.296128941975539e-06
+        },
+        "tails": {},
+        "min_flux_W_m2": 0.00027877667581931734,
+        "max_raw_symplectic_defect": 0.005661717945818444,
+        "max_relative_matrix_correction": 0.002538892393226055,
+        "initial_power_W": 1.0000000000000007
+      }
+    }
+  },
+  "paired_difference": {
+    "A": {
+      "max_center_difference_m": 0.000928913994532661,
+      "max_action_difference_rad": 8.580225403420627e-05,
+      "max_loss_difference_dB": 1.4566479578093094e-07,
+      "max_relative_power_difference": 1.5591013946547605e-07,
+      "max_beam_center_difference_m": 0.022644915720085187,
+      "max_mode_field_difference": 0.00033990597483797845
+    },
+    "B": {
+      "max_center_difference_m": 0.00023788670747601379,
+      "max_action_difference_rad": 2.0780556951649487e-05,
+      "max_loss_difference_dB": 2.730509152115701e-08,
+      "max_relative_power_difference": 2.0838351910690278e-07,
+      "max_beam_center_difference_m": 0.019308418690053855,
+      "max_mode_field_difference": 0.0014426913243357595
+    }
+  }
+}
